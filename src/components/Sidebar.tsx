@@ -1,0 +1,63 @@
+"use client"
+
+import { useLocation, Link } from "react-router-dom";
+import { FiSettings } from "react-icons/fi";
+import { RiDashboard3Line } from "react-icons/ri";
+import { RxComponent2 } from "react-icons/rx";
+import { IoLink } from "react-icons/io5";
+import { PiBookOpenText } from "react-icons/pi";
+import { IoPower } from "react-icons/io5";
+
+export default function Sidebar() {
+  const location = useLocation();
+
+  const navItems = [
+    { label: "صفحه اصلی", href: "/", icon: <RiDashboard3Line size={20} /> },
+    { label: "محصولات", href: "/products", icon: <RxComponent2 size={20} /> },
+    { label: "اتصال به پلتفرم", href: "/connect", icon: <IoLink size={20} /> },
+    { label: "راهنما", href: "/guide", icon: <PiBookOpenText size={20} /> },
+  ];
+
+  return (
+    <div dir="rtl" className=" flex flex-col justify-between bg-white h-screen w-65 rounded-l-2xl">
+      
+      <div>
+        <div className="flex items-center justify-center py-6">
+          <h3 className="text-xl font-black "><span className="text-[#C85CFF]">هوتی</span> بات</h3>
+        </div>
+
+        <ul className="flex flex-col space-y-3 mr-6 text-gray-600">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className={`flex items-center gap-3 text-right px-2 py-3 rounded-sm transition w-50
+                    ${isActive ? "bg-[#C85CFF] text-white shadow-md" : "hover:text-[#5A189A]"}`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="flex flex-col items-start mb-5 mr-6 text-gray-600 space-y-4 border-t border-gray-300 pt-4">
+        <Link to={"/setting"}>
+        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer">
+          <FiSettings size={20} />
+        <span>تنظیمات</span>
+        </button>
+        </Link>
+
+        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer ">
+          <IoPower size={20} />
+        <span>خروج از حساب کاربری</span>
+      </button>
+      </div>
+
+    </div>
+  );
+}
