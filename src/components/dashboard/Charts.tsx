@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -99,8 +97,8 @@ export default function Charts() {
   };
 
   return (
-    <div className="bg-white p-4 ">
-      <h2 className="text-2xl font-bold mb-4 text-right ">آمار فروش</h2>
+    <div className="bg-white p-4 dark:bg-zinc-800">
+      <h2 className="text-2xl font-bold mb-4 text-right dark:text-amber-100">آمار فروش</h2>
       <Line options={options} data={data} height={200} />
     </div>
   );

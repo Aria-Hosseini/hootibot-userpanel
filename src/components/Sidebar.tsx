@@ -17,11 +17,11 @@ export default function Sidebar() {
   ];
 
   return (
-    <div dir="rtl" className=" flex flex-col justify-between bg-white h-screen w-65 rounded-l-2xl">
+    <div dir="rtl" className=" flex flex-col justify-between bg-white h-screen w-65 dark:bg-zinc-900 dark:border-l dark:border-[#C85CFF] ">
       
       <div>
         <div className="flex items-center justify-center py-6">
-          <h3 className="text-xl font-black "><span className="text-[#C85CFF]">هوتی</span> بات</h3>
+          <h3 className="text-xl font-black dark:text-amber-50"><span className="text-[#C85CFF]">هوتی</span> بات</h3>
         </div>
 
         <ul className="flex flex-col space-y-3 mr-6 text-gray-600">
@@ -31,7 +31,7 @@ export default function Sidebar() {
               <li key={item.href}>
                 <Link
                   to={item.href}
-                  className={`flex items-center gap-3 text-right px-2 py-3 rounded-sm transition w-50
+                  className={`flex items-center gap-3 text-right px-2 py-3 rounded-sm transition w-50 dark:text-amber-50
                     ${isActive ? "bg-[#C85CFF] text-white shadow-md" : "hover:text-[#5A189A]"}`}
                 >
                   {item.icon}
@@ -44,13 +44,13 @@ export default function Sidebar() {
       </div>
       <div className="flex flex-col items-start mb-5 mr-6 text-gray-600 space-y-4 border-t border-gray-300 pt-4">
         <Link to={"/setting"}>
-        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer">
+        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
           <FiSettings size={20} />
         <span>تنظیمات</span>
         </button>
         </Link>
 
-        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer ">
+        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
           <IoPower size={20} />
         <span>خروج از حساب کاربری</span>
       </button>
