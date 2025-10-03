@@ -1,19 +1,17 @@
-"use client"
-
 import { useLocation, Link } from "react-router-dom";
 import { FiSettings } from "react-icons/fi";
 import { RiDashboard3Line } from "react-icons/ri";
-import { RxComponent2 } from "react-icons/rx";
 import { IoLink } from "react-icons/io5";
 import { PiBookOpenText } from "react-icons/pi";
 import { IoPower } from "react-icons/io5";
+import { LuCrown } from "react-icons/lu";
 
 export default function Sidebar() {
   const location = useLocation();
 
   const navItems = [
     { label: "صفحه اصلی", href: "/", icon: <RiDashboard3Line size={20} /> },
-    { label: "محصولات", href: "/products", icon: <RxComponent2 size={20} /> },
+    { label: "خرید اشتراک", href: "/subscribtion", icon: <LuCrown size={20} /> },
     { label: "اتصال به پلتفرم", href: "/connect", icon: <IoLink size={20} /> },
     { label: "راهنما", href: "/guide", icon: <PiBookOpenText size={20} /> },
   ];

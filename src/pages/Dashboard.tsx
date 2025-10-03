@@ -7,10 +7,10 @@ import { FaRegPaperPlane , FaInstagram  } from "react-icons/fa";
 
 export default function Dashboard() {
   return (
-    <div className="flex flex-row-reverse">
+    <div className="flex flex-row-reverse select-none">
       <Sidebar />
 
-      <div className="flex flex-row flex-1" dir="rtl">
+      <div className="flex flex-row flex-1 dark:bg-black" dir="rtl">
         <div className="h-100 flex-1 m-3">
           <Header />
           <h2 className="text-3xl font-bold p-5 mt-5">پنل مدیریت</h2>

@@ -4,7 +4,7 @@ import { FaUser, FaCrown ,FaBell } from "react-icons/fa";
 export default function Header() {
   return (
     <>
-      <header dir="rtl">
+      <header className="w-210" dir="rtl">
         <div className="flex flex-row justify-between items-center bg-[#FFFFFF] px-4">
 
           <div className="flex items-center gap-3 mr-30">
@@ -22,7 +22,7 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="flex flex-row items-center bg-neutral-100 px-2 py-1 w-80 border border-neutral-300 rounded-2xl ml-5">
+          <div className="flex flex-row items-center bg-neutral-100 px-2 py-1 w-80 border border-neutral-300 rounded-2xl">
             <IoIosSearch />
             <input
               dir="rtl"
