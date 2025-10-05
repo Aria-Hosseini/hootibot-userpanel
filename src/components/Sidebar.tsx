@@ -5,6 +5,7 @@ import { IoLink } from "react-icons/io5";
 import { PiBookOpenText } from "react-icons/pi";
 import { IoPower } from "react-icons/io5";
 import { LuCrown } from "react-icons/lu";
+import { MdOutlineSupportAgent } from "react-icons/md";
 
 export default function Sidebar() {
   const location = useLocation();
@@ -13,6 +14,7 @@ export default function Sidebar() {
     { label: "صفحه اصلی", href: "/", icon: <RiDashboard3Line size={20} /> },
     { label: "خرید اشتراک", href: "/subscribtion", icon: <LuCrown size={20} /> },
     { label: "اتصال به پلتفرم", href: "/connect", icon: <IoLink size={20} /> },
+    { label: "تیکت ها" , href: "/tickets" , icon: <MdOutlineSupportAgent size={20} /> },
     { label: "راهنما", href: "/guide", icon: <PiBookOpenText size={20} /> },
   ];
 
