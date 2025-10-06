@@ -19,7 +19,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <div dir="rtl" className=" flex flex-col justify-between bg-white h-screen w-65 dark:bg-zinc-900 dark:border-l dark:border-[#C85CFF] ">
+    <div dir="rtl" className="hidden md:flex flex-col justify-between bg-white h-screen w-65 dark:bg-zinc-900 dark:border-l dark:border-[#C85CFF] ">
       
       <div>
         <div className="flex items-center justify-center py-6">

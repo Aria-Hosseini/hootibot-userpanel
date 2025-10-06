@@ -10,7 +10,7 @@ export default function Setting() {
     <div className="flex flex-row-reverse select-none">
       <Sidebar />
       <div className="flex flex-row flex-1 dark:bg-zinc-900" dir="rtl">
-        <div className="h-100 flex-1 m-3">
+        <div className="h-100 flex-1 md:m-3">
           <Header />
           <div className="flex flex-row items-center space-x-5">
             <div className="mt-20 ">

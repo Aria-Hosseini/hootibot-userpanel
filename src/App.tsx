@@ -7,7 +7,7 @@ import Checkout from "./pages/Checkout"
 import Subscribtion from "./pages/Subscribtion"
 import ProgressBar from "./components/Progressbar"
 import Tickets from "./pages/Tickets"
-import ButtonFloat from "./components/ButtonFloat"
+import ChatBox from "./components/ChatBox"
 
 function App() {
 
@@ -16,7 +16,7 @@ function App() {
 
       <Router>
         <ProgressBar />
-        <ButtonFloat />
+        <ChatBox />
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/subscribtion" element={<Subscribtion />} />

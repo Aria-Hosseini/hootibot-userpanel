@@ -48,9 +48,9 @@ export default function Tickets() {
     <div className="flex flex-row-reverse select-none min-h-screen dark:bg-zinc-900">
       <Sidebar />
       <div className="flex flex-row flex-1" dir="rtl">
-        <div className="h-100 flex-1 m-3">
+        <div className="h-100 flex-1 md:m-3">
           <Header />
-          <h2 className="text-3xl font-bold p-5 mt-5 dark:text-amber-50">
+          <h2 className="text-2xl md:text-3xl font-bold p-5 md:mt-5 dark:text-amber-50 md:text-right">
             ارسال تیکت جدید
           </h2>
 

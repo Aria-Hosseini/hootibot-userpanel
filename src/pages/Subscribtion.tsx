@@ -1,14 +1,12 @@
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { FaCrown } from "react-icons/fa";
-import { useState } from "react";
-import { useContext } from "react";
-import { AddtoCheckoutContext } from "../context/AddtoCheckoutContext"; 
+import { useState, useContext } from "react";
+import { AddtoCheckoutContext } from "../context/AddtoCheckoutContext";
 import { useNavigate } from "react-router-dom";
 import { GoOrganization } from "react-icons/go";
 
 export default function Subscribtion() {
-
   const { addSubscription } = useContext(AddtoCheckoutContext)!;
   const navigate = useNavigate();
 
@@ -58,118 +56,129 @@ export default function Subscribtion() {
   const [selectedPlan, setSelectedPlan] = useState<Product | null>(null);
 
   return (
-    <div className="flex flex-row-reverse select-none">
+    <div className="flex flex-col  md:flex-row-reverse select-none dark:bg-zinc-900 min-h-screen">
       <Sidebar />
-      <div className="flex flex-row flex-1 dark:bg-zinc-900" dir="rtl">
-        <div className="h-100 flex-1 m-3">
-          <Header />
-          <h2 className="text-3xl font-bold p-5 mt-5 dark:text-amber-50">خرید اشتراک</h2>
-          <div className="flex items-start justify-center w-full">
-            {products.map((item) => (
-              <div
-                key={item.id}
-                className={`w-[260px] relative shadow-xl rounded-3xl m-5 overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${item.bg}`}
-              >
-                <div className="flex justify-center mt-8">
-                  <FaCrown className={`text-6xl ${item.color}`} />
-                </div>
 
-                <div className="p-6 flex flex-col items-center text-center space-y-4">
-                  <h3 className="text-2xl font-extrabold text-gray-900 dark:text-gray-100 tracking-tight">
-                    {item.name}
-                  </h3>
-                  <p className="text-indigo-600 dark:text-indigo-400 font-extrabold text-3xl">
-                    {item.price.toLocaleString()} تومان
-                  </p>
-                </div>
+      <div className="flex flex-col flex-1 md:m-3" dir="rtl">
+        <Header />
 
-                <ul className="px-8 pb-6 space-y-3 text-base text-gray-700 dark:text-gray-300">
-                  {item.features.map((feature, index) => (
-                    <li
-                      key={index}
-                      className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-2 last:border-none"
-                    >
-                      <span className="text-green-500">✔</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+        <h2 className="text-2xl md:text-3xl font-bold p-5 md:mt-5 dark:text-amber-50 md:text-right">
+          خرید اشتراک
+        </h2>
 
-                <div className="flex gap-4 justify-center p-6 border-t border-gray-200 dark:border-gray-700">
-                  <button onClick={() => { addSubscription({ name: item.name, price: item.price });
-                          navigate("/checkout");}}
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white py-1 px-3 rounded-lg font-medium transition-all duration-300 cursor-pointer">
-                    خرید اشتراک
-                  </button>
-                  <button
-                    onClick={() => setSelectedPlan(item)}
-                    className="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 py-2 px-5 rounded-lg font-medium transition-all duration-300 cursor-pointer"
-                  >
-                    جزئیات
-                  </button>
-                </div>
+        <div className="flex flex-wrap mb-5 items-start justify-center lg:justify-center w-full gap-5 px-3 sm:px-6 ">
+          {products.map((item) => (
+            <div
+              key={item.id}
+              className={`w-[320px] md:w-[260px] relative shadow-lg rounded-3xl overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${item.bg}`}
+            >
+              <div className="flex justify-center mt-8">
+                <FaCrown className={`text-5xl sm:text-6xl ${item.color}`} />
               </div>
-            ))}
 
-            <div className="relative flex flex-col items-center justify-between shadow-xl rounded-3xl m-5 overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl bg-[#C85CFF] text-white w-[260px] h-115">
-              <div className="flex flex-col items-center justify-center mt-9 space-y-6">
-                <GoOrganization  className="text-6xl" />
-                <h3 className="text-2xl font-extrabold tracking-tight">
-                  پلن سازمانی
-                </h3>
-              </div>
               <div className="p-6 flex flex-col items-center text-center space-y-4">
-
-                <p className="text-sm opacity-90 leading-relaxed">
-                  در صورت نیاز به فعال سازی این پلن
-                  با تیم پشتیبانی ما تماس بگیرید.
+                <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 tracking-tight">
+                  {item.name}
+                </h3>
+                <p className="text-indigo-600 dark:text-indigo-400 font-extrabold text-2xl sm:text-3xl">
+                  {item.price.toLocaleString()} تومان
                 </p>
               </div>
-              <div className="flex justify-center p-6 border-t border-white/30 w-full">
-                <button className="bg-white text-indigo-600 hover:bg-gray-100 py-2 px-5 rounded-lg font-medium transition-all duration-300 cursor-pointer">
-                  تماس با پشتیبانی
+
+              <ul className="px-6 sm:px-8 pb-6 space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-300">
+                {item.features.map((feature, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-2 last:border-none"
+                  >
+                    <span className="text-green-500">✔</span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center p-6 border-t border-gray-200 dark:border-gray-700">
+                <button
+                  onClick={() => {
+                    addSubscription({ name: item.name, price: item.price });
+                    navigate("/checkout");
+                  }}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer text-sm sm:text-base"
+                >
+                  خرید اشتراک
+                </button>
+                <button
+                  onClick={() => setSelectedPlan(item)}
+                  className="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer text-sm sm:text-base"
+                >
+                  جزئیات
                 </button>
               </div>
             </div>
+          ))}
 
+          <div className="relative flex flex-col items-center justify-between shadow-xl rounded-3xl overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl bg-[#C85CFF] text-white w-[320px] md:w-[280px] h-[470px] md:h-115">
+            <div className="flex flex-col items-center justify-center mt-9 space-y-6 text-center px-4">
+              <GoOrganization className="text-5xl sm:text-6xl" />
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                پلن سازمانی
+              </h3>
+            </div>
+            <div className="p-6 flex flex-col items-center text-center space-y-4">
+              <p className="text-sm opacity-90 leading-relaxed">
+                در صورت نیاز به فعال سازی این پلن با تیم پشتیبانی ما تماس بگیرید.
+              </p>
+            </div>
+            <div className="flex justify-center p-6 border-t border-white/30 w-full">
+              <button className="bg-white text-indigo-600 hover:bg-gray-100 py-2 px-5 rounded-lg font-medium transition-all duration-300 cursor-pointer text-sm sm:text-base">
+                تماس با پشتیبانی
+              </button>
+            </div>
           </div>
+        </div>
 
-          {selectedPlan && (
-            <div className="fixed inset-0 bg-[#000000aa] flex items-center justify-center z-50 backdrop-blur-sm">
-              <div className="bg-gray-100 dark:bg-zinc-800 rounded-2xl shadow-2xl w-[420px] p-7 transform transition-all scale-95 opacity-0 animate-fadeIn">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-                  {selectedPlan.name}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed">
-                  {selectedPlan.description}
-                </p>
-                <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 mb-6">
-                  {selectedPlan.features.map((feature, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <span className="text-green-500">✔</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex justify-end gap-3">
-                  <button
-                    onClick={() => setSelectedPlan(null)}
-                    className="text-red-600 py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer"
-                  >
-                    بستن
-                  </button>
-                  <button onClick={() => {
-                   if (selectedPlan) {
-                   addSubscription({ name: selectedPlan.name, price: selectedPlan.price });
-                   navigate("/checkout");}}}
-                   className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer">
-                    خرید همین پلن
-                  </button>
-                </div>
+        {selectedPlan && (
+          <div className="fixed inset-0 bg-[#000000aa] flex items-center justify-center z-50 backdrop-blur-sm px-4">
+            <div className="bg-gray-100 dark:bg-zinc-800 rounded-2xl shadow-2xl w-full max-w-[420px] p-6 sm:p-7 transform transition-all scale-95 opacity-0 animate-fadeIn">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 text-center sm:text-right">
+                {selectedPlan.name}
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed text-sm sm:text-base text-center sm:text-right">
+                {selectedPlan.description}
+              </p>
+              <ul className="space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-6">
+                {selectedPlan.features.map((feature, index) => (
+                  <li key={index} className="flex items-center gap-2">
+                    <span className="text-green-500">✔</span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col sm:flex-row justify-end gap-3">
+                <button
+                  onClick={() => setSelectedPlan(null)}
+                  className="text-red-600 py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer text-sm sm:text-base"
+                >
+                  بستن
+                </button>
+                <button
+                  onClick={() => {
+                    if (selectedPlan) {
+                      addSubscription({
+                        name: selectedPlan.name,
+                        price: selectedPlan.price,
+                      });
+                      navigate("/checkout");
+                    }
+                  }}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 cursor-pointer text-sm sm:text-base"
+                >
+                  خرید همین پلن
+                </button>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

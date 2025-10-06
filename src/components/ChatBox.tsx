@@ -9,11 +9,9 @@ interface ButtonFloatProps {
   icon?: React.ReactNode;
 }
 
-const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
+const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   const [openChat, setOpenChat] = useState(false);
-  const [messages, setMessages] = useState<
-    { text: string; sender: "user" | "bot"; time: string; fileUrl?: string; audioUrl?: string }[]
-  >([{ text: "سلام چطور می‌تونم بهتون کمک کنم؟", sender: "bot", time: "۲۱:۰۰" }]);
+  const [messages, setMessages] = useState< { text: string; sender: "user" | "bot"; time: string; fileUrl?: string; audioUrl?: string }[] >([{ text: "سلام چطور می‌تونم بهتون کمک کنم؟", sender: "bot", time: "۲۱:۰۰" }]);
   const [inputValue, setInputValue] = useState("");
   const [isRecording, setIsRecording] = useState(false);
   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
@@ -157,12 +155,9 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
   };
 
   return (
-    <div className="fixed bottom-5 right-70 z-60 flex flex-col items-end">
+    <div className="fixed right-5 bottom-10 md:right-70 z-60 flex flex-col items-end">
       {openChat && (
-        <div
-          ref={chatRef}
-          className="flex flex-col justify-between bg-white dark:bg-gray-800 shadow-lg w-90 h-110 rounded-2xl mb-3"
-        >
+        <div ref={chatRef} className="flex flex-col justify-between bg-white dark:bg-gray-800 shadow-lg w-90 h-110 rounded-2xl mb-3">
           <div className="flex flex-row-reverse items-center justify-between bg-purple-700 py-2 px-1 rounded-t-2xl">
             <h2 dir="rtl" className="text-md font-bold text-gray-200 m-1 pl-5">
               چت با هوش مصنوعی
@@ -180,10 +175,7 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
             </div>
           </div>
 
-          <div
-            dir="rtl"
-            className="flex flex-col items-start overflow-y-auto h-70 px-3 py-2 scrollbar-thin scrollbar-thumb-purple-300"
-          >
+          <div dir="rtl"  className="flex flex-col items-start overflow-y-auto h-70 px-3 py-2 scrollbar-thin scrollbar-thumb-purple-300">
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -192,7 +184,7 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
                 } items-end gap-2 p-1`}
               >
                 {msg.sender === "bot" && (
-                  <div className="rounded-full bg-purple-100 p-2 text-purple-600 shadow-sm">
+                  <div className="rounded-full bg-purple-100 p-2 text-purple-600 shadow-sm dark:bg-gray-600 dark:text-amber-50">
                     <SiRobotframework size={18} />
                   </div>
                 )}
@@ -202,7 +194,7 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
                   className={`rounded-2xl px-4 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ${
                     msg.sender === "user"
                       ? "bg-purple-600 text-white"
-                      : "bg-white border border-purple-100 text-gray-800"
+                      : "bg-white border border-purple-100 text-gray-800 dark:bg-gray-500 dark:text-amber-50"
                   }`}
                 >
                   {msg.fileUrl ? (
@@ -228,7 +220,7 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
             <div ref={endOfMessagesRef} />
           </div>
 
-          <div className="flex flex-row-reverse justify-between mb-3 border-t border-[#22222233] pt-2">
+          <div className="flex flex-row-reverse justify-between border-t dark:bg-gray-900 rounded-b-2xl border-[#22222233] pt-2">
             <div className="pr-3 flex-1">
               <textarea
                 dir="rtl"
@@ -236,11 +228,10 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), handleSend())}
-                className="w-full h-10 resize-none outline-none text-sm bg-transparent"
-              ></textarea>
+                className="w-full h-10 resize-none outline-none text-sm bg-transparent dark:text-amber-50" />
             </div>
 
-            <div className="flex flex-row items-center space-x-3 pl-5">
+            <div className="flex flex-row items-center space-x-3 pl-5 pb-3">
               <button
                 onClick={handleSend}
                 className="bg-purple-700 hover:bg-purple-800 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
@@ -250,15 +241,12 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
 
               <input type="file" ref={fileInputRef} className="hidden" onChange={handleFileChange} />
 
-              <RiAttachmentLine size={20} className="cursor-pointer" onClick={handleAttachClick} />
+              <RiAttachmentLine size={20} className="cursor-pointer transition text-gray-900 hover:text-gray-900/50 dark:text-amber-50 dark:hover:text-gray-300" onClick={handleAttachClick} />
 
               <MdOutlineKeyboardVoice
                 size={22}
                 onClick={handleVoiceRecord}
-                className={`cursor-pointer transition-colors ${
-                  isRecording ? "text-red-500 animate-pulse" : "text-gray-700 hover:text-purple-400"
-                }`}
-              />
+                className={`cursor-pointer transition dark:text-amber-50 dark:hover:text-gray-300 ${ isRecording ? "text-red-500 animate-pulse" : "text-gray-900 hover:text-gray-900/50" }`}  />
             </div>
           </div>
         </div>
@@ -274,4 +262,4 @@ const ButtonFloat: React.FC<ButtonFloatProps> = ({ icon }) => {
   );
 };
 
-export default ButtonFloat;
+export default ChatBox;
