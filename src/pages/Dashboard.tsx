@@ -17,7 +17,7 @@ export default function Dashboard() {
       <Header />
       <h2 className="text-2xl md:text-3xl font-bold p-5 md:mt-5 dark:text-amber-50 md:text-right">پنل مدیریت</h2>
 
-    <div className="flex md:flex items-end justify-center lg:hidden lg:h-170 bg-white dark:bg-zinc-900 order-1 lg:order-2">
+    <div className="flex md:flex items-end justify-center lg:hidden md:h-170  bg-white dark:bg-zinc-900 order-1 lg:order-2">
 
       <div dir="rtl" className="w-full p-2 sm:w-72 md:w-64 lg:w-72 ml-0 md:ml-10 space-y-5 mb-6 dark:bg-zinc-900">
 
