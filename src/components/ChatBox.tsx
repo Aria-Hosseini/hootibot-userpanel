@@ -269,7 +269,6 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 isFullScreen ? "" : "rounded-t-2xl"
               }`}
             >
-
               <div className="flex space-x-3 ml-4">
                 <motion.button
                   whileTap={{ scale: 0.8 }}
@@ -301,9 +300,6 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                     <FaExpandAlt size={15} className="text-purple-700" />
                   )}
                 </motion.button>
-
-
-
               </div>
               <h2 className="text-md font-bold text-gray-200 m-1 pl-5 mr-3">
                 چت با هوش مصنوعی
@@ -413,7 +409,6 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   className="hidden"
                   onChange={handleFileChange}
                 />
-
               </div>
 
               <div className="pr-3 flex-1">
@@ -430,8 +425,6 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   className="w-full h-10 resize-none outline-none text-sm bg-transparent dark:text-amber-50"
                 />
               </div>
-
-
             </div>
           </motion.div>
         )}

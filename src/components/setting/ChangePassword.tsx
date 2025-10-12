@@ -13,9 +13,9 @@ export default function ChangePassword() {
     let score = 0;
 
     if (password.length >= 6) score += 20;
-    if (/[A-Z]/.test(password)) score += 20; 
-    if (/[a-z]/.test(password)) score += 20; 
-    if (/\d/.test(password)) score += 40; 
+    if (/[A-Z]/.test(password)) score += 20;
+    if (/[a-z]/.test(password)) score += 20;
+    if (/\d/.test(password)) score += 40;
     return Math.min(score, 100);
   };
 

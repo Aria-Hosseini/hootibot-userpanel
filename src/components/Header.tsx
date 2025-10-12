@@ -24,7 +24,7 @@ export default function Header() {
 
   return (
     <>
-{/* هدر دسکتاپ*/}
+      {/* هدر دسکتاپ*/}
       <header className="w-210 hidden md:block" dir="rtl">
         <div className="flex flex-row justify-between items-center bg-[#FFFFFF] px-4 dark:bg-zinc-900">
           <div className="flex items-center gap-3 mr-30">
@@ -54,17 +54,19 @@ export default function Header() {
           </div>
         </div>
       </header>
-{/* هدر موبایل */}
+      {/* هدر موبایل */}
       <header className="w-full block md:hidden relative" dir="rtl">
         <div className="flex flex-row items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900 shadow-sm">
-
           <div className="flex items-center gap-3">
-          <button
-            onClick={() => setMenuOpen(true)}
-            className="p-2 rounded-full bg-neutral-200 dark:bg-zinc-800"
-          >
-            <FiMenu className="text-neutral-600 dark:text-amber-50" size={20} />
-          </button>
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="p-2 rounded-full bg-neutral-200 dark:bg-zinc-800"
+            >
+              <FiMenu
+                className="text-neutral-600 dark:text-amber-50"
+                size={20}
+              />
+            </button>
             <div className="w-9 h-9 flex items-center justify-center rounded-full bg-neutral-200 dark:bg-zinc-800">
               <FaUser className="text-neutral-600 text-sm dark:text-amber-50" />
             </div>
@@ -76,9 +78,12 @@ export default function Header() {
 
           <FaBell className="text-purple-600 text-base cursor-pointer" />
         </div>
-{/* منوی موبایل */}
+        {/* منوی موبایل */}
         <div
-          className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-zinc-900 shadow-xl transform transition-transform duration-300 ${ menuOpen ? "translate-x-0" : "translate-x-full"} z-70 flex flex-col justify-between`}>
+          className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-zinc-900 shadow-xl transform transition-transform duration-300 ${
+            menuOpen ? "translate-x-0" : "translate-x-full"
+          } z-70 flex flex-col justify-between`}
+        >
           <div>
             <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-zinc-700">
               <h2 className="font-bold text-gray-800 dark:text-amber-50 text-lg">
@@ -88,7 +93,10 @@ export default function Header() {
                 onClick={() => setMenuOpen(false)}
                 className="p-2 rounded-full bg-neutral-200 dark:bg-zinc-800"
               >
-                <FiX className="text-neutral-600 dark:text-amber-50" size={20} />
+                <FiX
+                  className="text-neutral-600 dark:text-amber-50"
+                  size={20}
+                />
               </button>
             </div>
 

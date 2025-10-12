@@ -103,7 +103,8 @@ export default function Tickets() {
             <div className="text-left">
               <button
                 type="submit"
-                className="px-6 py-2 bg-[#C85CFF] hover:bg-[#a34ece] text-white rounded-lg font-semibold transition-all duration-200 cursor-pointer">
+                className="px-6 py-2 bg-[#C85CFF] hover:bg-[#a34ece] text-white rounded-lg font-semibold transition-all duration-200 cursor-pointer"
+              >
                 ارسال تیکت
               </button>
             </div>
@@ -123,7 +124,8 @@ export default function Tickets() {
                 {tickets.map((ticket) => (
                   <div
                     key={ticket.id}
-                    className="relative bg-purple-600 dark:from-zinc-700 dark:to-zinc-800 rounded-2xl p-5 inset-shadow-sm hover:shadow-xl transition-all duration-300 border border-indigo-100 dark:border-zinc-600 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+                    className="relative bg-purple-600 dark:from-zinc-700 dark:to-zinc-800 rounded-2xl p-5 inset-shadow-sm hover:shadow-xl transition-all duration-300 border border-indigo-100 dark:border-zinc-600 shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
+                  >
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-3">
                         <FaEnvelope className="text-white dark:text-indigo-400 text-xl" />
@@ -161,10 +163,14 @@ export default function Tickets() {
                         <FaClock />
                         <span>{ticket.date}</span>
                       </div>
-                            
                     </div>
-                    <div dir="ltr" >
-                        <button onClick={()=>setModal(true)} className="bg-gray-200 py-1 px-4 rounded-md">جزئیات</button>
+                    <div dir="ltr">
+                      <button
+                        onClick={() => setModal(true)}
+                        className="bg-gray-200 py-1 px-4 rounded-md"
+                      >
+                        جزئیات
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -172,47 +178,53 @@ export default function Tickets() {
             )}
 
             {Modal && (
-                <div className="fixed inset-0 flex items-center justify-center z-50">
-                    <div
-                    className="absolute inset-0 bg-[#242424a4] bg-opacity-50 backdrop-blur-sm"
-                    onClick={() => setModal(false)} >
-
-                    </div>
+              <div className="fixed inset-0 flex items-center justify-center z-50">
+                <div
+                  className="absolute inset-0 bg-[#242424a4] bg-opacity-50 backdrop-blur-sm"
+                  onClick={() => setModal(false)}
+                ></div>
 
                 <div className="relative bg-white dark:bg-zinc-800 rounded-2xl shadow-2xl w-11/12 max-w-md p-6 z-10 transform animate-scaleIn">
-                <button
-                 onClick={() => setModal(false)}
-                 className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition-colors text-lg font-bold">✕</button>
+                  <button
+                    onClick={() => setModal(false)}
+                    className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition-colors text-lg font-bold"
+                  >
+                    ✕
+                  </button>
 
-                <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4 text-center">
+                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4 text-center">
                     جزئیات تیکت
-                </h3>
-                <div className="text-gray-700 dark:text-gray-300 space-y-3">
-                <p>
-                    <span className="font-semibold text-indigo-500">عنوان:</span>
-                </p>
-                <p>
-                <span className="font-semibold text-indigo-500">دپارتمان:</span>
-                </p>
-                <p>
-                    <span className="font-semibold text-indigo-500">وضعیت:</span>{" "}
-                </p>
-                <p className="border-r-4 border-indigo-400 pr-3 leading-relaxed">
-          
-                </p>
-            </div>
+                  </h3>
+                  <div className="text-gray-700 dark:text-gray-300 space-y-3">
+                    <p>
+                      <span className="font-semibold text-indigo-500">
+                        عنوان:
+                      </span>
+                    </p>
+                    <p>
+                      <span className="font-semibold text-indigo-500">
+                        دپارتمان:
+                      </span>
+                    </p>
+                    <p>
+                      <span className="font-semibold text-indigo-500">
+                        وضعیت:
+                      </span>{" "}
+                    </p>
+                    <p className="border-r-4 border-indigo-400 pr-3 leading-relaxed"></p>
+                  </div>
 
-            <div className="mt-6 text-center">
-                <button
-                onClick={() => setModal(false)}
-                className="px-5 py-2 rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 transition-all shadow-md">
-                بستن
-                </button>
-            </div>
-            </div>
-            </div>
+                  <div className="mt-6 text-center">
+                    <button
+                      onClick={() => setModal(false)}
+                      className="px-5 py-2 rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 transition-all shadow-md"
+                    >
+                      بستن
+                    </button>
+                  </div>
+                </div>
+              </div>
             )}
-            
           </div>
         </div>
       </div>

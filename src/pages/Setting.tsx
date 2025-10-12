@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { useTheme } from "../context/ThemeContext";
-import { FiSun,FiMoon} from "react-icons/fi";
+import { FiSun, FiMoon } from "react-icons/fi";
 import { LuUserCog } from "react-icons/lu";
 import { PiDevices } from "react-icons/pi";
 import { MdPassword } from "react-icons/md";
@@ -13,14 +13,13 @@ import ChangePassword from "../components/setting/ChangePassword";
 
 export default function Setting() {
   const { theme, changeTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState("userinfo"); 
-
+  const [activeTab, setActiveTab] = useState("userinfo");
 
   return (
     <div className="flex flex-row-reverse select-none">
       <Sidebar />
       <div className="flex flex-row flex-1 dark:bg-zinc-900" dir="rtl">
-        <div className="h-100 flex-1 md:m-3 ">
+        <div className="h-100 flex-1 md:m-3">
           <Header />
 
           <div className="flex items-center justify-center mt-10">
@@ -64,18 +63,11 @@ export default function Setting() {
           </div>
 
           <div className="mt-10 px-6">
+            {activeTab === "userinfo" && <UserInfo />}
 
-            {activeTab === "userinfo" && (
-              <UserInfo />
-            )}
+            {activeTab === "devices" && <Devices />}
 
-            {activeTab === "devices" && (
-              <Devices />
-            )}
-
-            {activeTab === "password" && (
-              <ChangePassword />
-            )}
+            {activeTab === "password" && <ChangePassword />}
           </div>
 
           <div className="flex flex-row items-center space-x-5">

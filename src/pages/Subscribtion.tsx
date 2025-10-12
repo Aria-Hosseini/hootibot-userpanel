@@ -126,7 +126,8 @@ export default function Subscribtion() {
             </div>
             <div className="p-6 flex flex-col items-center text-center space-y-4">
               <p className="text-sm opacity-90 leading-relaxed">
-                در صورت نیاز به فعال سازی این پلن با تیم پشتیبانی ما تماس بگیرید.
+                در صورت نیاز به فعال سازی این پلن با تیم پشتیبانی ما تماس
+                بگیرید.
               </p>
             </div>
             <div className="flex justify-center p-6 border-t border-white/30 w-full">
