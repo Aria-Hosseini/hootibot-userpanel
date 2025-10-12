@@ -74,7 +74,7 @@ export default function Connect() {
                     onClick={(e) => e.stopPropagation()}
                     className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[330px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
                   >
-                    <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0">
+                    <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0 ">
                       <div className="bg-gradient-to-tr from-sky-500 to-blue-400 w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
                         {!isPlaying ? (
                           <div

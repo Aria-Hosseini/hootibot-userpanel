@@ -139,7 +139,7 @@ export default function Subscribtion() {
         </div>
 
         {selectedPlan && (
-          <div className="fixed inset-0 bg-[#000000aa] flex items-center justify-center z-50 backdrop-blur-sm px-4">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 px-4">
             <div className="bg-gray-100 dark:bg-zinc-800 rounded-2xl shadow-2xl w-full max-w-[420px] p-6 sm:p-7 transform transition-all scale-95 opacity-0 animate-fadeIn">
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 text-center sm:text-right">
                 {selectedPlan.name}

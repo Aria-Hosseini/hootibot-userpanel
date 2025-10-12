@@ -1,7 +1,5 @@
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
-import { useTheme } from "../context/ThemeContext";
-import { FiSun, FiMoon } from "react-icons/fi";
 import { LuUserCog } from "react-icons/lu";
 import { PiDevices } from "react-icons/pi";
 import { MdPassword } from "react-icons/md";
@@ -12,7 +10,6 @@ import Devices from "../components/setting/Devices";
 import ChangePassword from "../components/setting/ChangePassword";
 
 export default function Setting() {
-  const { theme, changeTheme } = useTheme();
   const [activeTab, setActiveTab] = useState("userinfo");
 
   return (
@@ -62,7 +59,7 @@ export default function Setting() {
             </div>
           </div>
 
-          <div className="mt-10 px-6">
+          <div className="mt-10 pb-5 px-6">
             {activeTab === "userinfo" && <UserInfo />}
 
             {activeTab === "devices" && <Devices />}
@@ -70,32 +67,6 @@ export default function Setting() {
             {activeTab === "password" && <ChangePassword />}
           </div>
 
-          <div className="flex flex-row items-center space-x-5">
-            <div className="mt-20 ">
-              <span className="dark:text-amber-50 mr-5">تغییر تم به </span>
-            </div>
-
-            <div>
-              <button
-                onClick={changeTheme}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl transition-colors 
-                       bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
-                       hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md mt-20 cursor-pointer"
-              >
-                {theme === "dark" ? (
-                  <>
-                    <FiSun className="text-yellow-400 text-xl" />
-                    <span>لایت</span>
-                  </>
-                ) : (
-                  <>
-                    <FiMoon className="text-indigo-600 text-xl" />
-                    <span>دارک</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

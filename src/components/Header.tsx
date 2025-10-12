@@ -1,17 +1,18 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { IoIosSearch } from "react-icons/io";
+import { Link, NavLink } from "react-router-dom";
 import { FaUser, FaBell } from "react-icons/fa";
-import { FiMenu, FiX, FiSettings } from "react-icons/fi";
+import { FiMenu, FiX, FiSettings, FiMoon, FiSun } from "react-icons/fi";
 import { RiDashboard3Line } from "react-icons/ri";
 import { IoLink, IoPower } from "react-icons/io5";
 import { PiBookOpenText } from "react-icons/pi";
 import { LuCrown } from "react-icons/lu";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, changeTheme } = useTheme();
 
   const menuItems = [
     { path: "/", label: "داشبورد", icon: <RiDashboard3Line /> },
@@ -26,31 +27,43 @@ export default function Header() {
     <>
       {/* هدر دسکتاپ*/}
       <header className="w-210 hidden md:block" dir="rtl">
-        <div className="flex flex-row justify-between items-center bg-[#FFFFFF] px-4 dark:bg-zinc-900">
+        <div className="flex flex-row items-center bg-[#FFFFFF] dark:bg-zinc-900">
           <div className="flex items-center gap-3 mr-30">
-            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-200">
-              <FaUser className="text-neutral-600" />
-            </div>
+            <div className="flex items-center gap-3">
+              <Link to={"/setting"}>
+                <div className="flex flex-row items-center justify-center gap-3">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-200">
+                    <FaUser className="text-neutral-600" />
+                  </div>
 
-            <div className="flex items-center gap-2">
-              <span className="font-sm text-gray-800 font-bold dark:text-amber-50">
-                ایلیا رضایی
-              </span>
-              <FaCrown className="text-yellow-400 text-lg" />
-              <div className="mr-5">
-                <FaBell className="text-purple-600 text-lg cursor-pointer" />
-              </div>
-            </div>
-          </div>
+                  <span className="font-sm text-gray-800 font-bold dark:text-amber-50">
+                    ایلیا رضایی
+                  </span>
 
-          <div className="flex flex-row items-center bg-neutral-100 px-2 py-1 w-80 border border-neutral-300 rounded-2xl dark:bg-zinc-800">
-            <IoIosSearch className="dark:text-amber-50" />
-            <input
-              dir="rtl"
-              type="text"
-              placeholder="جستجو"
-              className="text-sm px-11 focus:outline-none bg-neutral-100 dark:text-amber-50 dark:bg-zinc-800"
-            />
+                  <FaCrown className="text-yellow-400 text-lg" />
+                </div>
+              </Link>
+
+              <FaBell
+                size={32}
+                className="text-purple-600 text-lg px-2 py-2 rounded-xl
+      bg-gray-200 dark:bg-zinc-800 transition-colors
+      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+              />
+
+              <button
+                onClick={changeTheme}
+                className="flex items-center gap-2 px-2 py-2 rounded-xl transition-colors 
+      bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
+      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+              >
+                {theme === "dark" ? (
+                  <FiSun className="text-yellow-400 text-[16px]" />
+                ) : (
+                  <FiMoon className="text-indigo-600 text-[16px]" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -67,16 +80,25 @@ export default function Header() {
                 size={20}
               />
             </button>
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-neutral-200 dark:bg-zinc-800">
-              <FaUser className="text-neutral-600 text-sm dark:text-amber-50" />
-            </div>
-            <span className="text-sm font-bold text-gray-800 dark:text-amber-50">
-              ایلیا رضایی
-            </span>
-            <FaCrown className="text-yellow-400 text-base" />
+            <Link to={"/setting"}>
+              <div className="flex flex-row items-center gap-2">
+                <div className="w-9 h-9 flex items-center justify-center rounded-full bg-neutral-200 dark:bg-zinc-800">
+                  <FaUser className="text-neutral-600 text-sm dark:text-amber-50" />
+                </div>
+                <span className="text-sm font-bold text-gray-800 dark:text-amber-50">
+                  ایلیا رضایی
+                </span>
+                <FaCrown className="text-yellow-400 text-base" />
+              </div>
+            </Link>
           </div>
 
-          <FaBell className="text-purple-600 text-base cursor-pointer" />
+          <FaBell
+            size={32}
+            className="text-purple-600 text-lg px-2 py-2 rounded-xl
+      bg-gray-200 dark:bg-zinc-800 transition-colors
+      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+          />
         </div>
         {/* منوی موبایل */}
         <div
@@ -99,7 +121,25 @@ export default function Header() {
                 />
               </button>
             </div>
-
+            <div className="flex flex-row items-center justify-center">
+              <span className="mt-3 dark:text-gray-100">تغییر تم:</span>
+              <button
+                onClick={changeTheme}
+                className="flex items-center gap-2 px-3 py-3 mr-5 mt-3 rounded-xl transition-colors 
+                bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
+                hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+              >
+                {theme === "dark" ? (
+                  <>
+                    <FiSun className="text-yellow-400 text-[16px]" />
+                  </>
+                ) : (
+                  <>
+                    <FiMoon className="text-indigo-600 text-[16px]" />
+                  </>
+                )}
+              </button>
+            </div>
             <nav className="flex flex-col gap-3 p-4 text-gray-700 dark:text-amber-50">
               {menuItems.map((item) => (
                 <NavLink

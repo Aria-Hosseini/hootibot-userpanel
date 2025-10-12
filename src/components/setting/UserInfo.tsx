@@ -38,9 +38,7 @@ export default function UserInfo() {
 
   const handleSave = async (field: keyof typeof editMode) => {
     if (field === "username") {
-
       //  چک کردن وجود نام کاربری در دیتابیس
-
       /*
       try {
         setIsCheckingUsername(true);
@@ -61,7 +59,6 @@ export default function UserInfo() {
         setIsCheckingUsername(false);
       }
       */
-
     }
 
     setEditMode({ ...editMode, [field]: false });
@@ -99,13 +96,14 @@ export default function UserInfo() {
             />
           </label>
         </div>
+        <div className="flex flex-row gap-5">
+          <div className="bg-gradient-to-r from-[#C85CFF] to-[#903db9] text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-md">
+            {userInfo.subscription || "اشتراکی ندارید"}
+          </div>
 
-        <div className="bg-gradient-to-r from-[#C85CFF] to-[#903db9] text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-md">
-          {userInfo.subscription || "اشتراکی ندارید"}
-        </div>
-
-        <div className="bg-gray-100 dark:bg-zinc-800 text-gray-800 dark:text-gray-100 px-4 py-2 rounded-lg text-sm font-semibold shadow-sm border border-[#C85CFF]">
-          نوع حساب: {userInfo.accountType}
+          <div className="bg-gray-100 dark:bg-zinc-800 text-gray-800 dark:text-gray-100 px-4 py-2 rounded-lg text-sm font-semibold shadow-sm border border-[#C85CFF]">
+            نوع حساب: {userInfo.accountType}
+          </div>
         </div>
 
         <div className="flex flex-col gap-5 w-full">
@@ -188,7 +186,9 @@ export default function UserInfo() {
           </div>
 
           <div className="flex items-center justify-between bg-gray-100 dark:bg-zinc-800 rounded-xl p-3 shadow-sm cursor-not-allowed">
-            <span className="dark:text-gray-400 text-gray-400">{userInfo.phone}</span>
+            <span className="dark:text-gray-400 text-gray-400">
+              {userInfo.phone}
+            </span>
             <FiSmartphone className="text-gray-400" />
           </div>
 
