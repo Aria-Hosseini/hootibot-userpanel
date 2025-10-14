@@ -98,7 +98,7 @@ export default function UserInfo() {
         </div>
         <div className="flex flex-row gap-5">
           <div className="bg-gradient-to-r from-[#C85CFF] to-[#903db9] text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-md">
-            {userInfo.subscription || "اشتراکی ندارید"}
+            اشتراک شما: {userInfo.subscription || "اشتراکی ندارید"}
           </div>
 
           <div className="bg-gray-100 dark:bg-zinc-800 text-gray-800 dark:text-gray-100 px-4 py-2 rounded-lg text-sm font-semibold shadow-sm border border-[#C85CFF]">

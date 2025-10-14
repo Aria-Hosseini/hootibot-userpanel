@@ -38,7 +38,7 @@ export default function Sidebar() {
           </h3>
         </div>
 
-        <ul className="flex flex-col space-y-3 mr-6 text-gray-600">
+        <ul className="flex flex-col space-y-3 mr-8 text-gray-600">
           {navItems.map((item) => {
             const isActive = location.pathname === item.href;
             return (
@@ -60,22 +60,24 @@ export default function Sidebar() {
           })}
         </ul>
       </div>
-      <div className="flex flex-col items-start mb-5 mr-6 text-gray-600 space-y-4 border-t border-gray-300 pt-4">
-        <Link to={"/setting"}>
-          <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
-            <FiSettings size={20} />
-            <span>تنظیمات</span>
-          </button>
-        </Link>
+      <div className="flex flex-col items-start text-gray-600  border-t border-gray-300 ">
+        <div className="flex flex-col items-start pt-4 mb-5 space-y-4 mr-8">
+          <Link to={"/setting"}>
+            <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
+              <FiSettings size={20} />
+              <span>تنظیمات</span>
+            </button>
+          </Link>
 
-        <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
-          <IoPower size={20} />
-          <span>خروج از حساب کاربری</span>
-        </button>
-        <div className="flex items-center justify-center">
-          <span className="text-xs text-gray-600/50 dark:text-gray-400/50 text-center mt-2 mr-15">
-            version 1.0.0
-          </span>
+          <button className="flex items-center gap-3 hover:text-[#5A189A] cursor-pointer dark:text-amber-50">
+            <IoPower size={20} />
+            <span>خروج از حساب کاربری</span>
+          </button>
+          <div className="flex items-center justify-center">
+            <span className="text-xs text-gray-600/50 dark:text-gray-400/50 text-center mt-2 mr-15">
+              version 1.0.0
+            </span>
+          </div>
         </div>
       </div>
     </div>

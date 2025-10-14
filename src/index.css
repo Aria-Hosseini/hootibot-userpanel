@@ -23,3 +23,34 @@ backdrop-filter: blur(8.4px);
 -webkit-backdrop-filter: blur(8.4px);
 border: 1px solid rgba(255, 255, 255, 0.4);
 }
+
+/* اسکرول بار */
+* {
+  scrollbar-width: thin; 
+  scrollbar-color: #a855f7 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px; 
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 8px;
+}
+
+/* حذف دکمه‌های بالا و پایین */
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c084fc, #9333ea);
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7, #7e22ce);
+}

@@ -12,10 +12,10 @@ export default function ChangePassword() {
   const calculateStrength = (password: string) => {
     let score = 0;
 
-    if (password.length >= 6) score += 20;
+    if (password.length >= 8) score += 20;
     if (/[A-Z]/.test(password)) score += 20;
-    if (/[a-z]/.test(password)) score += 20;
-    if (/\d/.test(password)) score += 40;
+    if (/[a-z]/.test(password)) score += 30;
+    if (/\d/.test(password)) score += 30;
     return Math.min(score, 100);
   };
 
@@ -26,7 +26,7 @@ export default function ChangePassword() {
 
   const handleInitialSubmit = () => {
     if (newPassword.trim().length < 6) {
-      toast.error("رمز عبور باید حداقل ۶ کاراکتر باشد");
+      toast.error("رمز عبور باید حداقل 8 کاراکتر باشد");
       return;
     }
 
@@ -50,8 +50,7 @@ export default function ChangePassword() {
     setRepeatPassword("");
   };
 
-  const inputStyle =
-    "w-full pl-10 pr-4 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 bg-white text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C85CFF]/60 transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-500";
+  const inputStyle ="w-full pl-3 pr-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 bg-white text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C85CFF]/60 transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-gray-500";
 
   const getBarColor = (percent: number) => {
     if (percent < 40) return "bg-red-500";
@@ -73,11 +72,12 @@ export default function ChangePassword() {
             <button
               type="button"
               onClick={() => setShowNewPass((prev) => !prev)}
-              className="absolute left-3 top-3 text-xl text-gray-500 dark:text-gray-300 hover:text-[#C85CFF] transition"
+              className="absolute right-3 top-4 text-xl cursor-pointer text-gray-500 dark:text-gray-300 hover:text-[#C85CFF] transition"
             >
               {showNewPass ? <HiEyeOff /> : <HiEye />}
             </button>
             <input
+              dir="ltr"
               type={showNewPass ? "text" : "password"}
               placeholder="رمز عبور جدید"
               value={newPassword}
@@ -105,7 +105,7 @@ export default function ChangePassword() {
 
           <button
             onClick={handleInitialSubmit}
-            className="w-full py-3 rounded-2xl font-semibold bg-gradient-to-r from-[#C85CFF] to-[#9844c2] text-white hover:opacity-90 active:scale-95 transition-all duration-200 shadow-md"
+            className="w-full py-3 rounded-lg cursor-pointer font-semibold bg-gradient-to-r from-[#C85CFF] to-[#9844c2] text-white hover:opacity-90 active:scale-95 transition-all duration-200 shadow-md"
           >
             تأیید رمز عبور
           </button>
@@ -119,11 +119,12 @@ export default function ChangePassword() {
             <button
               type="button"
               onClick={() => setShowRepeatPass((prev) => !prev)}
-              className="absolute left-3 top-3 text-xl text-gray-500 dark:text-gray-300 hover:text-[#C85CFF] transition"
+              className="absolute right-3 top-4 text-xl cursor-pointer text-gray-500 dark:text-gray-300 hover:text-[#C85CFF] transition"
             >
               {showRepeatPass ? <HiEyeOff /> : <HiEye />}
             </button>
             <input
+              dir="ltr"
               type={showRepeatPass ? "text" : "password"}
               placeholder="تکرار رمز عبور"
               value={repeatPassword}
@@ -134,13 +135,13 @@ export default function ChangePassword() {
           <div className="flex gap-4">
             <button
               onClick={handleFinalSubmit}
-              className="flex-1 py-3 rounded-2xl font-semibold bg-gradient-to-r from-[#C85CFF] to-[#903db9] text-white hover:opacity-90 active:scale-95 transition-all duration-200 shadow-md"
+              className="flex-1 py-3 rounded-lg cursor-pointer font-semibold bg-gradient-to-r from-[#C85CFF] to-[#903db9] text-white hover:opacity-90 active:scale-95 transition-all duration-200 shadow-md"
             >
               تأیید نهایی
             </button>
             <button
               onClick={() => setShowConfirm(false)}
-              className="flex-1 py-3 rounded-2xl font-semibold border border-zinc-300 dark:border-zinc-600 text-gray-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-200"
+              className="flex-1 py-3 rounded-lg cursor-pointer font-semibold border border-zinc-300 dark:border-zinc-600 text-gray-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-200"
             >
               لغو
             </button>

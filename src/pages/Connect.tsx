@@ -28,10 +28,18 @@ export default function Connect() {
     });
   };
 
+  const activadednotice = ()=>{
+    toast.success("ربات با موفقیت فعال شد",{
+      position: "top-center",
+      duration: 3000,
+    });
+    
+  }
+
   const Connect = [
     { id: 1, name: "اینستاگرام", icon: <FaInstagram size={22} /> },
-    { id: 2, name: "تلگرام", icon: <FaRegPaperPlane /> },
-    { id: 3, name: "وبسایت", icon: <AiOutlineGlobal /> },
+    { id: 2, name: "تلگرام", icon: <FaRegPaperPlane size={22} /> },
+    { id: 3, name: "وبسایت", icon: <AiOutlineGlobal size={22}/> },
   ];
 
   return (
@@ -96,25 +104,16 @@ export default function Connect() {
                           />
                         )}
                       </div>
-                      <div className="mt-3">
-                        <span
-                          onClick={sendSupportRequest}
-                          className="text-blue-500 text-sm cursor-pointer"
-                        >
-                          درخواست فعال سازی از طریق پشتیبانی
-                        </span>
-                        <Toaster />
-                      </div>
                     </div>
 
                     <div className="flex flex-col w-full md:w-[60%] h-full py-3">
                       <div>
-                        <h2 className="hidden md:block text-3xl font-bold mb-3 text-sky-400">
+                        <h2 className="hidden md:block text-2xl font-bold mb-3 text-sky-400">
                           اتصال به تلگرام
                         </h2>
 
                         <div className="flex flex-col-reverse md:flex-row items-stretch w-full md:max-w-sm gap-2">
-                          <button className="bg-blue-500 hover:bg-blue-600 rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer">
+                          <button onClick={activadednotice} className="bg-blue-500 hover:bg-blue-600 rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer">
                             فعال سازی
                           </button>
                           <input
@@ -126,7 +125,7 @@ export default function Connect() {
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-start mt-5 md:mt-10">
+                      <div className="flex flex-col items-start mt-5 md:mt-5">
                         <ul
                           dir="rtl"
                           className="list-disc pr-5 text-sm text-gray-300 leading-6"
@@ -146,11 +145,20 @@ export default function Connect() {
                           </li>
                         </ul>
                       </div>
+                      <div className="mt-3 flex items-center justify-center">
+                        <span
+                          onClick={sendSupportRequest}
+                          className="text-blue-500 text-sm cursor-pointer hover:text-blue-500/50 transition"
+                        >
+                          درخواست فعال سازی از طریق پشتیبانی
+                        </span>
+                        <Toaster />
+                      </div>
                     </div>
 
                     <button
                       onClick={closeModal}
-                      className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl"
+                      className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"
                     >
                       ✕
                     </button>
