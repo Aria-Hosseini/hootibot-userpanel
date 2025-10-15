@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FaUser, FaBell } from "react-icons/fa";
 import { FiMenu, FiX, FiSettings, FiMoon, FiSun } from "react-icons/fi";
@@ -9,10 +9,14 @@ import { LuCrown } from "react-icons/lu";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
+import AnnouncementDD from "./header/AnnouncementDD";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
+  const [openNotice, setOpenNotice] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const bellRef = useRef<HTMLDivElement>(null); // ✅ ref جدید برای دکمه نوتیفیکیشن
 
   const menuItems = [
     { path: "/", label: "داشبورد", icon: <RiDashboard3Line /> },
@@ -23,9 +27,28 @@ export default function Header() {
     { path: "/setting", label: "تنظیمات", icon: <FiSettings /> },
   ];
 
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
+
+      // ✅ بررسی کن اگر کلیک داخل dropdown یا روی دکمه نوتیفیکیشن بود، بسته نشود
+      if (
+        dropdownRef.current &&
+        bellRef.current &&
+        !dropdownRef.current.contains(target) &&
+        !bellRef.current.contains(target)
+      ) {
+        setOpenNotice(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <>
-      {/* هدر دسکتاپ*/}
+      {/* هدر دسکتاپ */}
       <header className="w-210 hidden md:block" dir="rtl">
         <div className="flex flex-row items-center bg-[#FFFFFF] dark:bg-zinc-900">
           <div className="flex items-center gap-3 mr-30">
@@ -35,27 +58,31 @@ export default function Header() {
                   <div className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-200">
                     <FaUser className="text-neutral-600" />
                   </div>
-
                   <span className="font-sm text-gray-800 font-bold dark:text-amber-50">
                     ایلیا رضایی
                   </span>
-
                   <FaCrown className="text-yellow-400 text-lg" />
                 </div>
               </Link>
 
-              <FaBell
-                size={32}
-                className="text-purple-600 text-lg px-2 py-2 rounded-xl
-      bg-gray-200 dark:bg-zinc-800 transition-colors
-      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
-              />
+              <div className="relative" ref={dropdownRef}>
+                <div ref={bellRef}>
+                  <FaBell
+                    size={32}
+                    className="text-purple-600 text-lg px-2 py-2 rounded-xl
+                      bg-gray-200 dark:bg-zinc-800 transition-colors
+                      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+                    onClick={() => setOpenNotice(!openNotice)}
+                  />
+                </div>
+                {openNotice && <AnnouncementDD />}
+              </div>
 
               <button
                 onClick={changeTheme}
                 className="flex items-center gap-2 px-2 py-2 rounded-xl transition-colors 
-      bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
-      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+                  bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
               >
                 {theme === "dark" ? (
                   <FiSun className="text-yellow-400 text-[16px]" />
@@ -67,6 +94,7 @@ export default function Header() {
           </div>
         </div>
       </header>
+
       {/* هدر موبایل */}
       <header className="w-full block md:hidden relative" dir="rtl">
         <div className="flex flex-row items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900 shadow-sm">
@@ -93,13 +121,20 @@ export default function Header() {
             </Link>
           </div>
 
-          <FaBell
-            size={32}
-            className="text-purple-600 text-lg px-2 py-2 rounded-xl
-      bg-gray-200 dark:bg-zinc-800 transition-colors
-      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
-          />
+          <div className="relative" ref={dropdownRef}>
+            <div ref={bellRef}>
+              <FaBell
+                size={32}
+                className="text-purple-600 text-lg px-2 py-2 rounded-xl
+                  bg-gray-200 dark:bg-zinc-800 transition-colors
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+                onClick={() => setOpenNotice(!openNotice)}
+              />
+            </div>
+            {openNotice && <AnnouncementDD />}
+          </div>
         </div>
+
         {/* منوی موبایل */}
         <div
           className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-zinc-900 shadow-xl transform transition-transform duration-300 ${
@@ -126,17 +161,13 @@ export default function Header() {
               <button
                 onClick={changeTheme}
                 className="flex items-center gap-2 px-3 py-3 mr-5 mt-3 rounded-xl transition-colors 
-                bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
-                hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+                  bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
               >
                 {theme === "dark" ? (
-                  <>
-                    <FiSun className="text-yellow-400 text-[16px]" />
-                  </>
+                  <FiSun className="text-yellow-400 text-[16px]" />
                 ) : (
-                  <>
-                    <FiMoon className="text-indigo-600 text-[16px]" />
-                  </>
+                  <FiMoon className="text-indigo-600 text-[16px]" />
                 )}
               </button>
             </div>
