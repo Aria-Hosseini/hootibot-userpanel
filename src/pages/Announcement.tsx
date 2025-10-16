@@ -79,7 +79,7 @@ export default function Announcement() {
       >
         <div className="h-100 flex-1 md:m-3">
           <Header />
-          <div className="flex justify-between items-center px-5 md:mt-5">
+          <div className="flex justify-between items-center px-5 mt-5">
             <h2 className="text-2xl md:text-3xl font-bold dark:text-amber-50 md:text-right">
               اعلانات
             </h2>

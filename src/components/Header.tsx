@@ -31,7 +31,6 @@ export default function Header() {
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node;
 
-      // ✅ بررسی کن اگر کلیک داخل dropdown یا روی دکمه نوتیفیکیشن بود، بسته نشود
       if (
         dropdownRef.current &&
         bellRef.current &&
@@ -65,17 +64,31 @@ export default function Header() {
                 </div>
               </Link>
 
-              <div className="relative" ref={dropdownRef}>
-                <div ref={bellRef}>
+              {/* <div className="relative" ref={dropdownRef}>
+            <div ref={bellRef}>
+              <FaBell
+                size={32}
+                className="text-purple-600 text-lg px-2 py-2 rounded-xl
+                  bg-gray-200 dark:bg-zinc-800 transition-colors
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+                onClick={() => setOpenNotice(!openNotice)}
+              />
+            </div>
+            {openNotice && <AnnouncementDD />}
+          </div> */}
+
+              <div className="relative inline-block">
+                <Link to={"/announcement"}>
                   <FaBell
                     size={32}
                     className="text-purple-600 text-lg px-2 py-2 rounded-xl
-                      bg-gray-200 dark:bg-zinc-800 transition-colors
-                      hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
-                    onClick={() => setOpenNotice(!openNotice)}
+                  bg-gray-200 dark:bg-zinc-800 transition-colors
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
                   />
-                </div>
-                {openNotice && <AnnouncementDD />}
+                  <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
+                    3
+                  </div>
+                </Link>
               </div>
 
               <button
@@ -121,7 +134,7 @@ export default function Header() {
             </Link>
           </div>
 
-          <div className="relative" ref={dropdownRef}>
+          {/* <div className="relative" ref={dropdownRef}>
             <div ref={bellRef}>
               <FaBell
                 size={32}
@@ -132,6 +145,20 @@ export default function Header() {
               />
             </div>
             {openNotice && <AnnouncementDD />}
+          </div> */}
+
+          <div className="relative inline-block">
+            <Link to={"/announcement"}>
+              <FaBell
+                size={32}
+                className="text-purple-600 text-lg px-2 py-2 rounded-xl
+                  bg-gray-200 dark:bg-zinc-800 transition-colors
+                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
+              />
+              <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
+                3
+              </div>
+            </Link>
           </div>
         </div>
 
