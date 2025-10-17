@@ -31,13 +31,13 @@ export default function Dashboard() {
       <Sidebar />
 
       <div className="flex flex-col-reverse lg:flex-row flex-1" dir="rtl">
-        <div className="flex-1 m-2 sm:m-3 dark:bg-zinc-900 order-2 lg:order-1">
+        <div className="flex-1 md:m-3  dark:bg-zinc-900 order-2 lg:order-1">
           <Header />
           <h2 className="text-2xl md:text-3xl font-bold p-4 sm:p-5 md:mt-1 dark:text-amber-50 text-center md:text-right">
             پنل مدیریت
           </h2>
 
-          <div className="mx-2 sm:mx-5 mb-3 bg-purple-600 text-white p-4 sm:p-5 rounded-2xl shadow-lg flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0 text-center sm:text-right">
+          <div className="mx-2 sm:mx-5 mb-3 bg-[#C85CFF] shadow-[inset_0_4px_9px_rgba(0,0,0,0.3)] text-white p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0 text-center sm:text-right">
             <div className="text-base sm:text-lg font-semibold">
               خوش آمدید 👋 <span className="font-bold">کاربر عزیز</span>
             </div>
@@ -119,8 +119,8 @@ export default function Dashboard() {
             </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-center gap-4 sm:gap-6 w-full">
-              <div className="flex flex-row-reverse items-center sm:items-start bg-gray-50 p-2 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-2 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
+                <div className="flex items-center mr-25 justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <FaInstagram size={24} className="text-[#2A9D8F]" />
                 </div>
                 <div dir="rtl" className="ml-4 sm:ml-8">
@@ -137,8 +137,8 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="flex flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
+                <div className="flex items-center mr-23 justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <FaRegPaperPlane size={24} className="text-[#F4A261]" />
                 </div>
                 <div dir="rtl" className="ml-4 sm:ml-8">
@@ -155,8 +155,8 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="flex flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center justify-center bg-[#ebcff9] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
+                <div className="flex items-center mr-23 justify-center bg-[#ebcff9] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <AiOutlineGlobal size={24} className="text-[#5A189A]" />
                 </div>
                 <div dir="rtl" className="ml-4 sm:ml-8">

@@ -229,26 +229,26 @@ export default function Tickets() {
                 {filteredTickets.map((ticket) => (
                   <div
                     key={ticket.id}
-                    className="bg-gradient-to-l from-purple-500 to-purple-600 dark:from-zinc-700 
-                             dark:to-zinc-800 rounded-2xl p-5 shadow-lg hover:shadow-xl transition-shadow"
+                    className="bg-gray-100 dark:bg-zinc-700 border-1 border-[#C85CFF]
+                              rounded-2xl p-5 shadow-lg hover:shadow-xl transition-shadow"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <FaEnvelope className="text-white text-lg" />
-                          <h4 className="text-lg font-semibold text-white line-clamp-1">
+                          <FaEnvelope className="text-purple-500 text-lg" />
+                          <h4 className="text-lg font-semibold text-[#b856ea] line-clamp-1">
                             {ticket.title}
                           </h4>
                         </div>
 
-                        <div className="text-gray-200 text-sm mb-2">
-                          <span className="font-semibold text-white">
+                        <div className="text-zinc-600 dark:text-gray-50 text-sm mb-2">
+                          <span className="font-semibold text-zinc-600 dark:text-gray-50">
                             دپارتمان:
                           </span>{" "}
                           {ticket.department}
                         </div>
 
-                        <p className="text-gray-200 text-sm line-clamp-2">
+                        <p className="text-zinc-500 dark:text-gray-50 text-sm line-clamp-2">
                           {ticket.message}
                         </p>
                       </div>
@@ -273,10 +273,10 @@ export default function Tickets() {
                     </div>
 
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mt-4">
-                      <div className="flex items-center gap-2 text-white text-sm">
+                      <div className="flex items-center gap-2 text-zinc-600 dark:text-gray-50 text-sm">
                         <FaClock />
                         <span>{ticket.date}</span>
-                        <span className="text-gray-300">•</span>
+                        <span className="text-zinc-400">•</span>
                         <span>{ticket.replies.length} پاسخ</span>
                       </div>
 
@@ -286,8 +286,8 @@ export default function Tickets() {
                             setIsTicketDetailActive(true);
                             setActiveTicket(ticket.id);
                           }}
-                          className="cursor-pointer bg-white text-purple-600 py-2 px-4 rounded-lg text-sm font-medium 
-                                   hover:bg-gray-100 transition-colors"
+                          className="cursor-pointer bg-[#9810FA] text-gray-100 py-2 px-4 rounded-lg text-sm font-medium 
+                                   hover:bg-[#8511d7] transition-colors"
                         >
                           مشاهده
                         </button>

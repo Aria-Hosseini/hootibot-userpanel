@@ -247,7 +247,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   };
 
   return (
-    <div className="fixed right-5 bottom-10 md:right-70 md:bottom-10 z-60 flex flex-col items-end select-none">
+    <div className="fixed right-5 bottom-10 md:right-67 md:bottom-10 z-60 flex flex-col items-end select-none">
       {/* Chatbox */}
       <AnimatePresence>
         {openChat && !isClosing && (
