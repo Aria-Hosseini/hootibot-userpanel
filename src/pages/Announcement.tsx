@@ -155,16 +155,16 @@ export default function Announcement() {
                     className={`flex items-center gap-1 px-3 py-2 md:px-3 md:py-2 rounded-lg cursor-pointer text-xs md:text-xs font-medium transition-all duration-300 ${
                       item.read
                         ? "bg-zinc-300 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200"
-                        : "bg-blue-500 hover:bg-blue-500/50 text-white"
+                        : "bg-[#9810FA] hover:bg-[#8b0de4] text-white"
                     }`}
                   >
                     <FaCheck className="text-sm" />
-                    <span>{item.read ? "خوانده شد" : "خواندم"}</span>
+                    <span>{item.read ? "خوانده شده" : "خوانده نشده"}</span>
                   </button>
 
                   <button
                     onClick={() => deleteAnnouncement(item.id)}
-                    className="flex items-center gap-1 px-4 py-2 md:px-3 md:py-2 cursor-pointer rounded-lg bg-red-500 hover:bg-red-500/50 text-white text-xs font-medium transition-all duration-300"
+                    className="flex items-center gap-1 px-4 py-2 md:px-3 md:py-2 cursor-pointer rounded-lg bg-red-100 border border-red-500 hover:bg-red-500 hover:text-gray-50 text-red-500 text-xs font-medium transition-all duration-300"
                   >
                     <FaTrash className="text-sm" />
                     <span>حذف</span>

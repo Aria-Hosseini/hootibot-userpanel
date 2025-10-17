@@ -9,6 +9,7 @@ import ProgressBar from "./components/Progressbar";
 import Tickets from "./pages/Tickets";
 import ChatBox from "./components/ChatBox";
 import Announcement from "./pages/Announcement";
+import Stats from "./pages/Stats";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/tickets" element={<Tickets />} />
           <Route path="/announcement" element={<Announcement />} />
+          <Route path="/stats" element={<Stats />} />
         </Routes>
       </Router>
     </>

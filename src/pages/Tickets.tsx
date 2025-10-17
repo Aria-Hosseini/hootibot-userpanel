@@ -509,7 +509,7 @@ export default function Tickets() {
 
                     <div>
                       <label className="block text-gray-700 dark:text-gray-200 font-semibold mb-2">
-                        انتخاب دپارتمان
+                        انتخاب بخش
                       </label>
                       <select
                         value={department}
@@ -518,7 +518,7 @@ export default function Tickets() {
                                  focus:ring-2 focus:ring-accent-light focus:outline-none 
                                  dark:bg-zinc-700 dark:text-white"
                       >
-                        <option value="">یک دپارتمان انتخاب کنید</option>
+                        <option value="">یک بخش را انتخاب کنید</option>
                         <option value="پشتیبانی">پشتیبانی</option>
                         <option value="امور مالی">امور مالی</option>
                         <option value="فنی">فنی</option>
