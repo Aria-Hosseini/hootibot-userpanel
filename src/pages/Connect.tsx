@@ -162,7 +162,7 @@ export default function Connect() {
                         <div className="flex flex-col-reverse md:flex-row items-stretch w-full md:max-w-sm gap-2">
                           <button
                             onClick={activadednotice}
-                            disabled={!token.trim()} // فقط وقتی پره فعال میشه
+                            disabled={!token.trim()} 
                             className={`rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer ${
                               token.trim()
                                 ? "bg-blue-500 hover:bg-blue-600"

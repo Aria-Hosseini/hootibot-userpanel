@@ -24,30 +24,56 @@ export default function Subscribtion() {
     {
       id: 1,
       name: "پلن پایه",
-      price: 120000,
+      price: 720000,
       color: "text-amber-700",
       bg: "bg-gray-100 dark:bg-zinc-800",
-      features: ["۱ کاربر", "پشتیبانی ایمیلی", "امکانات دیگر"],
+      features: [
+        "سوالات متداول 30 عدد",
+        "اتصال به دیتابیس محدود تر",
+        "مانیتورینگ پیام ندارد",
+      ],
       description:
         "این پلن برای افراد یا تیم‌های کوچک مناسب است و امکانات اولیه را در اختیار شما قرار می‌دهد.",
     },
     {
       id: 2,
       name: "پلن استارتاپی",
-      price: 250000,
+      price: 1280000,
       color: "text-gray-400",
       bg: "bg-gray-100 dark:bg-zinc-800",
-      features: ["۵ کاربر", "پشتیبانی ۲۴/۷", "امکانات دیگر"],
+      features: [
+        "سوالات متداول 100 عدد",
+        "اتصال به دیتا بیس محدود",
+        "مانیتورینگ پیام دارد",
+      ],
       description:
         "پلن استارتاپی برای تیم‌های در حال رشد طراحی شده و پشتیبانی ۲۴/۷ و فضای بیشتر را ارائه می‌دهد.",
     },
     {
       id: 3,
       name: "پلن حرفه‌ای",
-      price: 450000,
+      price: 2750000,
       color: "text-yellow-500",
       bg: "bg-gray-100 dark:bg-zinc-800",
-      features: ["نامحدود کاربر", "پشتیبانی VIP", "فضای ذخیره‌سازی نامحدود"],
+      features: [
+        "سوالات متداول 400 عدد",
+        "اتصال به دیتابیس کامل",
+        "ماینتورینگ پیام دارد",
+      ],
+      description:
+        "پلن حرفه‌ای بهترین گزینه برای سازمان‌های بزرگ است و پشتیبانی VIP و امکانات نامحدود دارد.",
+    },
+    {
+      id: 4,
+      name: "پلن بیزنسی",
+      price: 4890000,
+      color: "text-purple-500",
+      bg: "bg-gray-100 dark:bg-zinc-800",
+      features: [
+        "سوالات متداول 800 عدد",
+        "اتصال به دیتابیس کامل",
+        "مانیتورینگ پیام دارد",
+      ],
       description:
         "پلن حرفه‌ای بهترین گزینه برای سازمان‌های بزرگ است و پشتیبانی VIP و امکانات نامحدود دارد.",
     },
@@ -66,7 +92,7 @@ export default function Subscribtion() {
           خرید اشتراک
         </h2>
 
-        <div className="flex flex-wrap mb-5 items-start justify-center lg:justify-center w-full gap-5 px-3 sm:px-6 ">
+        <div className="flex flex-wrap mb-5 items-start justify-center overflow-x-auto lg:justify-center w-full gap-5 px-3 sm:px-6 ">
           {products.map((item) => (
             <div
               key={item.id}
@@ -86,15 +112,28 @@ export default function Subscribtion() {
               </div>
 
               <ul className="px-6 sm:px-8 pb-6 space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                {item.features.map((feature, index) => (
-                  <li
-                    key={index}
-                    className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-2 last:border-none"
-                  >
-                    <span className="text-green-500">✔</span>
-                    {feature}
-                  </li>
-                ))}
+                {item.features.map((feature, index) => {
+                  const isUnavailable =
+                    item.name === "پلن پایه" &&
+                    feature.includes("مانیتورینگ پیام") &&
+                    feature.includes("ندارد");
+
+                  return (
+                    <li
+                      key={index}
+                      className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-2 last:border-none"
+                    >
+                      <span
+                        className={
+                          isUnavailable ? "text-red-500" : "text-green-500"
+                        }
+                      >
+                        {isUnavailable ? "✖" : "✔"}
+                      </span>
+                      {feature}
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center p-6 border-t border-gray-200 dark:border-gray-700">
@@ -148,12 +187,25 @@ export default function Subscribtion() {
                 {selectedPlan.description}
               </p>
               <ul className="space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-6">
-                {selectedPlan.features.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <span className="text-green-500">✔</span>
-                    {feature}
-                  </li>
-                ))}
+                {selectedPlan.features.map((feature, index) => {
+                  const isUnavailable =
+                    selectedPlan.name === "پلن پایه" &&
+                    feature.includes("مانیتورینگ پیام") &&
+                    feature.includes("ندارد");
+
+                  return (
+                    <li key={index} className="flex items-center gap-2">
+                      <span
+                        className={
+                          isUnavailable ? "text-red-500" : "text-green-500"
+                        }
+                      >
+                        {isUnavailable ? "✖" : "✔"}
+                      </span>
+                      {feature}
+                    </li>
+                  );
+                })}
               </ul>
               <div className="flex flex-col sm:flex-row justify-end gap-3">
                 <button

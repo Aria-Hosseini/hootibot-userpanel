@@ -10,18 +10,20 @@ import { MdOutlineSupportAgent } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
 import AnnouncementDD from "./header/AnnouncementDD";
+import { TfiStatsUp } from "react-icons/tfi";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
   const [openNotice, setOpenNotice] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const bellRef = useRef<HTMLDivElement>(null); // ✅ ref جدید برای دکمه نوتیفیکیشن
+  const bellRef = useRef<HTMLDivElement>(null); 
 
   const menuItems = [
     { path: "/", label: "داشبورد", icon: <RiDashboard3Line /> },
     { path: "/subscribtion", label: "اشتراک‌ها", icon: <LuCrown /> },
     { path: "/connect", label: "اتصال به پلتفرم", icon: <IoLink /> },
+    { path: "/stats", label: "آمار", icon: <TfiStatsUp /> },
     { path: "/tickets", label: "تیکت‌ها", icon: <MdOutlineSupportAgent /> },
     { path: "/guide", label: "راهنما", icon: <PiBookOpenText /> },
     { path: "/setting", label: "تنظیمات", icon: <FiSettings /> },

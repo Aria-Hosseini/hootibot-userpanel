@@ -1,6 +1,9 @@
-import Charts from "../components/dashboard/Charts";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
+import NumberOfChatsCharts from "../components/stats/NumberOfChatCharts";
+import NumberOfChatinPlatformsCharts from "../components/stats/NumberOfChatinPlatformsCharts";
+import UsersSatisfactionChart from "../components/stats/UsersSatisfactionChart";
+import TypesofChatsChart from "../components/stats/TypesofChatsChart";
 
 export default function Stats() {
   return (
@@ -15,16 +18,16 @@ export default function Stats() {
           <div className="flex items-center justify-center">
             <div className="grid  grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-4xl px-2 sm:px-0">
               <div className="p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-800">
-                <Charts />
+                <NumberOfChatsCharts />
               </div>
               <div className="p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-800">
-                <Charts />
+                <NumberOfChatinPlatformsCharts />
               </div>
               <div className="p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-800">
-                <Charts />
+                <UsersSatisfactionChart />
               </div>
               <div className="p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-800">
-                <Charts />
+                <TypesofChatsChart />
               </div>
             </div>
           </div>

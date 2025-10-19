@@ -3,7 +3,7 @@ import Sidebar from "../components/Sidebar";
 import { TbPrompt } from "react-icons/tb";
 import { TfiStatsUp } from "react-icons/tfi";
 import { BsDatabase } from "react-icons/bs";
-import { FaInstagram, FaRegPaperPlane } from "react-icons/fa";
+import { FaInstagram, FaPlay, FaRegPaperPlane } from "react-icons/fa";
 import { AiOutlineGlobal } from "react-icons/ai";
 import { RiHistoryLine } from "react-icons/ri";
 import { useEffect, useState } from "react";
@@ -15,6 +15,9 @@ import { useConnection } from "../context/ConnectionContext";
 export default function Dashboard() {
   const [time, setTime] = useState(new Date());
   const { isTelegramConnected, isInstagramConnected } = useConnection();
+
+  const [promt, setPromt] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -82,7 +85,10 @@ export default function Dashboard() {
               </div>
             </Link>
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30">
+            <div
+              onClick={() => setPromt(true)}
+              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30"
+            >
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <TbPrompt size={24} className="text-[#ba51e7]" />
               </div>
@@ -96,6 +102,73 @@ export default function Dashboard() {
               </div>
             </div>
 
+            {promt && (
+              <div
+                className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50"
+                onClick={() => setPromt(false)}
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[430px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative shadow-2xl border border-pink-500/30"
+                >
+                  <div className="flex flex-col md:flex-row-reverse items-center justify-between w-full md:w-full h-full mb-5 md:mb-0">
+                    <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
+                      {!isPlaying ? (
+                        <div
+                          className="flex flex-col items-center justify-center w-full h-full bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all"
+                          onClick={() => setIsPlaying(true)}
+                        >
+                          <FaPlay size={40} className="text-white opacity-90" />
+                        </div>
+                      ) : (
+                        <video
+                          src="/videos/instagram-demo.mp4"
+                          className="w-full h-full object-cover rounded-[13px]"
+                          autoPlay
+                          controls
+                          onEnded={() => setIsPlaying(false)}
+                        />
+                      )}
+                    </div>
+                    <div className="flex flex-col items-start mt-5 md:mt-5">
+                      <ul
+                        dir="rtl"
+                        className="list-disc pr-5 text-sm text-gray-300 leading-6"
+                      >
+                        <li>توضیحات پرامت ربات</li>
+                        <li>توضیحات پرامت ربات</li>
+                        <li>توضیحات پرامت ربات</li>
+                        <li>توضیحات پرامت ربات</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col-reverse items-center justify-center w-full h-full py-3">
+                    <div className="flex flex-col-reverse md:flex-row items-start w-full justify-center gap-2 mt-3">
+                      <button className="bg-[#C85CFF] hover:bg-[#b953eb] rounded-lg w-full md:w-50 text-white px-4 py-2 text-sm transition cursor-pointer">
+                        ثبت
+                      </button>
+                    </div>
+                    <div className="flex flex-col items-start mt-5 md:mt-5">
+                      <textarea
+                        name=""
+                        id=""
+                        placeholder="وظیفه ربات چیست؟..."
+                        className="w-80 md:w-180 h-30 md:h-30 resize-none select-none p-1 rounded-lg bg-zinc-800"
+                      ></textarea>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setPromt(false)}
+                    className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <BsDatabase size={24} className="text-[#ba51e7]" />
@@ -106,6 +179,34 @@ export default function Dashboard() {
                 </h3>
                 <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
                   اتصال ربات به داده های شما
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                <BsDatabase size={24} className="text-[#ba51e7]" />
+              </div>
+              <div dir="rtl" className="mr-4 sm:mr-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                  اتصال به crm
+                </h3>
+                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                  دسترسی هوشمند به اطلاعات شما
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                <BsDatabase size={24} className="text-[#ba51e7]" />
+              </div>
+              <div dir="rtl" className="mr-4 sm:mr-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                  مانیتورینگ ربات
+                </h3>
+                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                  مشاهده لحظه ای پیام های ربات
                 </p>
               </div>
             </div>
@@ -132,7 +233,7 @@ export default function Dashboard() {
                       isInstagramConnected ? "text-green-400" : "text-red-400"
                     }`}
                   >
-                    {isInstagramConnected ? "متصل" : "غیر متصل"}
+                    {isInstagramConnected ? "متصل" : "متصل نشده"}
                   </span>
                 </div>
               </div>
@@ -150,7 +251,7 @@ export default function Dashboard() {
                       isTelegramConnected ? "text-green-400" : "text-red-400"
                     }`}
                   >
-                    {isTelegramConnected ? "متصل" : "غیر متصل"}
+                    {isTelegramConnected ? "متصل" : "متصل نشده"}
                   </span>
                 </div>
               </div>
