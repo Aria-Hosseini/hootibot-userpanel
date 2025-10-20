@@ -23,7 +23,7 @@ export default function Setting() {
             <div className="flex flex-row gap-10 text-gray-400 dark:text-gray-300">
               <button
                 onClick={() => setActiveTab("userinfo")}
-                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer text-[12px] md:text-[15px] ${
                   activeTab === "userinfo"
                     ? "border-[#C85CFF] text-[#9d46c9]"
                     : "border-transparent hover:text-[#9446bb]"
@@ -35,7 +35,7 @@ export default function Setting() {
 
               <button
                 onClick={() => setActiveTab("devices")}
-                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer text-[12px] md:text-[15px] ${
                   activeTab === "devices"
                     ? "border-[#C85CFF] text-[#9d46c9]"
                     : "border-transparent hover:text-[#9446bb]"
@@ -47,7 +47,7 @@ export default function Setting() {
 
               <button
                 onClick={() => setActiveTab("password")}
-                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-2 pb-2 border-b-2 transition-colors cursor-pointer text-[12px] md:text-[15px] ${
                   activeTab === "password"
                     ? "border-[#C85CFF] text-[#9d46c9]"
                     : "border-transparent hover:text-[#9446bb]"

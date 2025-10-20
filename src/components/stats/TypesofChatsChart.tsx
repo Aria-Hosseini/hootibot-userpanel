@@ -10,21 +10,26 @@ import {
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 export default function TypesofChatsChart() {
-  // محور X: دسته‌بندی موضوعات گفتگو
   const labels = ["سوالات متداول", "مشاوره خرید", "مشاوره فنی", "پشتیبانی"];
 
-  // داده‌های نمونه: درصد گفتگوها
   const data = {
     labels,
     datasets: [
       {
         label: "درصد گفتگوها",
-        data: [35, 25, 20, 20], // مقادیر نمونه، قابل جایگزینی با داده واقعی
+        data: [35, 25, 20, 20], 
         backgroundColor: "#A855F7",
-        borderRadius: 12,
+        borderRadius: 9,
         barThickness: 40,
         hoverBackgroundColor: "#9333EA",
       },
@@ -53,18 +58,18 @@ export default function TypesofChatsChart() {
       },
       y: {
         grid: { color: "rgba(0,0,0,0.05)" },
+        max: 100,
         ticks: {
           color: "#666",
-          stepSize: 10, // تقسیم‌بندی درصدها
+          stepSize: 10,
           callback: (tickValue: string | number) => `${tickValue}%`,
-          max: 100,
         },
       },
     },
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-72 p-4 shadow-xl transition">
+    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-70 p-4 transition">
       <h4 className="text-xl font-bold mb-4 text-right dark:text-amber-100">
         دسته‌بندی موضوعات گفتگو
       </h4>

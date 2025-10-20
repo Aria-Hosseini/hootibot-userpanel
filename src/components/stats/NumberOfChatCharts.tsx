@@ -27,7 +27,6 @@ ChartJS.register(
 export default function NumberOfChatsCharts() {
   const [filter, setFilter] = useState<"week" | "month" | "year">("week");
 
-  // داده‌های نمونه برای هر فیلتر
   const chartDataByFilter = {
     week: {
       labels: ["شنبه", "یک‌شنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"],
@@ -102,7 +101,7 @@ export default function NumberOfChatsCharts() {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-72 sm:h-80 md:h-75 p-4 shadow-xl transition">
+    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-72 sm:h-80 md:h-70 p-4 transition">
       <div className="flex items-center justify-between mb-4">
         <h4 className="text-lg sm:text-xl font-bold dark:text-amber-100">
           تعداد گفتگوها
@@ -117,9 +116,9 @@ export default function NumberOfChatsCharts() {
             <button
               key={key}
               onClick={() => setFilter(key as "week" | "month" | "year")}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer ${
                 filter === key
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-[#A855F7] text-white"
                   : "bg-gray-100 dark:bg-zinc-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-zinc-600"
               }`}
             >

@@ -160,9 +160,9 @@ export default function Tickets() {
         <div className="h-100 flex-1 md:m-3">
           <Header />
 
-          <div className="mx-5 mt-10 bg-white dark:bg-zinc-800 shadow-lg rounded-2xl p-6 border border-gray-100 dark:border-zinc-700">
+          <div className=" md:mx-5 mt-10 bg-white dark:bg-zinc-800 shadow-lg rounded-2xl p-6 border border-gray-100 dark:border-zinc-700">
             {/* Header and search */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <div className=" flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
               <h3 className="text-2xl font-bold dark:text-amber-50">
                 لیست تیکت‌های شما ({filteredTickets.length})
               </h3>

@@ -16,7 +16,7 @@ export default function Stats() {
             آمار
           </h2>
           <div className="flex items-center justify-center">
-            <div className="grid  grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-4xl px-2 sm:px-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-4xl px-2 sm:px-0">
               <div className="p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-800">
                 <NumberOfChatsCharts />
               </div>

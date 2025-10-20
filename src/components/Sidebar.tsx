@@ -5,8 +5,8 @@ import { IoLink } from "react-icons/io5";
 import { PiBookOpenText } from "react-icons/pi";
 import { IoPower } from "react-icons/io5";
 import { LuCrown } from "react-icons/lu";
-import { TfiStatsUp } from "react-icons/tfi";
 import { MdOutlineSupportAgent } from "react-icons/md";
+import { AiOutlineBarChart } from "react-icons/ai";
 
 export default function Sidebar() {
   const location = useLocation();
@@ -19,7 +19,7 @@ export default function Sidebar() {
       icon: <LuCrown size={20} />,
     },
     { label: "اتصال به پلتفرم", href: "/connect", icon: <IoLink size={20} /> },
-    { label: "آمار", href: "/stats", icon: <TfiStatsUp size={20} /> },
+    { label: "آمار", href: "/stats", icon: <AiOutlineBarChart size={20} /> },
     {
       label: "تیکت ها",
       href: "/tickets",

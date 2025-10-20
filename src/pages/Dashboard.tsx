@@ -1,7 +1,6 @@
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { TbPrompt } from "react-icons/tb";
-import { TfiStatsUp } from "react-icons/tfi";
 import { BsDatabase } from "react-icons/bs";
 import { FaInstagram, FaPlay, FaRegPaperPlane } from "react-icons/fa";
 import { AiOutlineGlobal } from "react-icons/ai";
@@ -10,6 +9,9 @@ import { useEffect, useState } from "react";
 import { IoCalendarNumber } from "react-icons/io5";
 import { FaClock } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import { LuMonitorDot } from "react-icons/lu";
+import { AiOutlineBarChart } from "react-icons/ai";
+import { BsTable } from "react-icons/bs";
 import { useConnection } from "../context/ConnectionContext";
 
 export default function Dashboard() {
@@ -55,7 +57,7 @@ export default function Dashboard() {
           </div>
 
           <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 w-full p-3 sm:p-5">
-            <div className="flex flex-row items-center bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div className="flex flex-row items-center bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <RiHistoryLine size={24} className="text-[#ba51e7]" />
               </div>
@@ -70,9 +72,9 @@ export default function Dashboard() {
             </div>
 
             <Link to={"/stats"} className="w-full">
-              <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+              <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                  <TfiStatsUp size={24} className="text-[#ba51e7]" />
+                  <AiOutlineBarChart size={26} className="text-[#ba51e7]" />
                 </div>
                 <div dir="rtl" className="mr-4 sm:mr-6">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
@@ -87,10 +89,10 @@ export default function Dashboard() {
 
             <div
               onClick={() => setPromt(true)}
-              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30"
+              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30"
             >
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <TbPrompt size={24} className="text-[#ba51e7]" />
+                <TbPrompt size={30} className="text-[#ba51e7]" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
@@ -109,7 +111,7 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[430px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative shadow-2xl border border-pink-500/30"
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[430px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative md:shadow-2xl border border-pink-500/30"
                 >
                   <div className="flex flex-col md:flex-row-reverse items-center justify-between w-full md:w-full h-full mb-5 md:mb-0">
                     <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
@@ -149,12 +151,12 @@ export default function Dashboard() {
                         ثبت
                       </button>
                     </div>
-                    <div className="flex flex-col items-start mt-5 md:mt-5">
+                    <div className="flex flex-col items-start w-full mt-5 md:mt-5">
                       <textarea
                         name=""
                         id=""
                         placeholder="وظیفه ربات چیست؟..."
-                        className="w-80 md:w-180 h-30 md:h-30 resize-none select-none p-1 rounded-lg bg-zinc-800"
+                        className="w-full md:w-180 h-30 md:h-30 resize-none select-none p-1 rounded-lg bg-zinc-800"
                       ></textarea>
                     </div>
                   </div>
@@ -169,7 +171,7 @@ export default function Dashboard() {
               </div>
             )}
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <BsDatabase size={24} className="text-[#ba51e7]" />
               </div>
@@ -183,9 +185,9 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <BsDatabase size={24} className="text-[#ba51e7]" />
+                <BsTable size={24} className="text-[#ba51e7]" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
@@ -197,9 +199,9 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <BsDatabase size={24} className="text-[#ba51e7]" />
+                <LuMonitorDot size={24} className="text-[#ba51e7]" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
@@ -213,58 +215,58 @@ export default function Dashboard() {
           </section>
 
           <section className="flex flex-col items-start justify-center gap-4 sm:gap-6 w-full p-3 sm:p-5">
-            <div>
-              <h3 className="text-gray-800 dark:text-gray-100 text-base sm:text-lg mr-2 sm:mr-10">
+            <div className="w-full flex justify-between items-center">
+              <h3 className="text-gray-800 dark:text-gray-100 text-base sm:text-lg mr-1 sm:mr-10">
                 وضعیت اتصال:
               </h3>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-center gap-4 sm:gap-6 w-full">
-              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-2 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center mr-25 justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+            <div className="flex flex-col sm:flex-col md:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 w-full">
+              <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
+                <div className="flex items-center justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
                   <FaInstagram size={24} className="text-[#2A9D8F]" />
                 </div>
-                <div dir="rtl" className="ml-4 sm:ml-8">
+                <div dir="rtl" className="flex-1 mr-4">
                   <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">
                     وضعیت اتصال به اینستاگرام
                   </p>
                   <span
                     className={`${
                       isInstagramConnected ? "text-green-400" : "text-red-400"
-                    }`}
+                    } text-sm`}
                   >
                     {isInstagramConnected ? "متصل" : "متصل نشده"}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center mr-23 justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+              <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
+                <div className="flex items-center justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
                   <FaRegPaperPlane size={24} className="text-[#F4A261]" />
                 </div>
-                <div dir="rtl" className="ml-4 sm:ml-8">
+                <div dir="rtl" className="flex-1 mr-4">
                   <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">
                     وضعیت اتصال به تلگرام
                   </p>
                   <span
                     className={`${
                       isTelegramConnected ? "text-green-400" : "text-red-400"
-                    }`}
+                    } text-sm`}
                   >
                     {isTelegramConnected ? "متصل" : "متصل نشده"}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-row space-x-3 md:flex-row-reverse items-center sm:items-start bg-gray-50 p-4 sm:p-5 rounded-2xl shadow-2xl dark:bg-zinc-800 w-full sm:w-auto">
-                <div className="flex items-center mr-23 justify-center bg-[#ebcff9] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+              <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
+                <div className="flex items-center justify-center bg-[#ebcff9] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
                   <AiOutlineGlobal size={24} className="text-[#5A189A]" />
                 </div>
-                <div dir="rtl" className="ml-4 sm:ml-8">
+                <div dir="rtl" className="flex-1 mr-4">
                   <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">
                     وضعیت اتصال به وبسایت
                   </p>
-                  <h3 className="text-lg sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                  <h3 className="text-sm sm:text-lg font-bold text-[#252525] dark:text-amber-50">
                     متصل
                   </h3>
                 </div>

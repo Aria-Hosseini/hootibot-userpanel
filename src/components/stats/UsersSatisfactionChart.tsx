@@ -22,7 +22,7 @@ export default function UsersSatisfactionChart() {
         label: "تعداد کاربران",
         data: [150, 300, 450, 600], 
         backgroundColor: "#A855F7",
-        borderRadius: 12,
+        borderRadius: 9,
         barThickness: 40,
         hoverBackgroundColor: "#9333EA",
       },
@@ -53,7 +53,7 @@ export default function UsersSatisfactionChart() {
         grid: { color: "rgba(0,0,0,0.05)" },
         ticks: {
           color: "#666",
-          stepSize: 100, // تقسیم بندی محور Y هر 100
+          stepSize: 100,
           callback: (tickValue: string | number) => `${tickValue}`,
         },
         max: 1000, 
@@ -62,7 +62,7 @@ export default function UsersSatisfactionChart() {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-72 p-4 shadow-xl transition">
+    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-70 p-4 transition">
       <h4 className="text-xl font-bold mb-4 text-right dark:text-amber-100">
         میزان رضایت کاربران
       </h4>

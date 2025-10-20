@@ -13,20 +13,18 @@ import { Bar } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 export default function NumberOfChatinPlatformsCharts() {
-  // نام پلتفرم‌ها روی محور X
   const labels = ["وبسایت", "تلگرام", "اینستاگرام"];
 
-  // داده‌های نمونه برای هر پلتفرم
   const data = {
     labels,
     datasets: [
       {
         label: "تعداد پیام‌ها",
-        data: [350, 500, 420], // ← این مقادیر رو می‌تونی از دیتای واقعی بگیری
+        data: [350, 500, 420], 
         backgroundColor: "#A855F7",
-        borderRadius: 12, // گوشه‌های نرم و زیبا
-        barThickness: 40, // ضخامت میله‌ها
-        hoverBackgroundColor: "#9333EA", // رنگ موقع هاور
+        borderRadius: 9,
+        barThickness: 40, 
+        hoverBackgroundColor: "#9333EA", 
       },
     ],
   };
@@ -64,7 +62,7 @@ export default function NumberOfChatinPlatformsCharts() {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-75 p-4 shadow-xl transition">
+    <div className="bg-white dark:bg-zinc-800 rounded-2xl w-full h-56 sm:h-64 md:h-70 p-4 transition">
       <h4 className="text-xl font-bold mb-4 text-right dark:text-amber-100">
         تعداد گفتگوها در پلتفرم‌ها
       </h4>

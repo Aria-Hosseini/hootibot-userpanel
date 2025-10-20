@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FaUser, FaBell } from "react-icons/fa";
 import { FiMenu, FiX, FiSettings, FiMoon, FiSun } from "react-icons/fi";
@@ -9,43 +9,21 @@ import { LuCrown } from "react-icons/lu";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
-import AnnouncementDD from "./header/AnnouncementDD";
-import { TfiStatsUp } from "react-icons/tfi";
+import { AiOutlineBarChart } from "react-icons/ai";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
-  const [openNotice, setOpenNotice] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const bellRef = useRef<HTMLDivElement>(null); 
 
   const menuItems = [
     { path: "/", label: "داشبورد", icon: <RiDashboard3Line /> },
     { path: "/subscribtion", label: "اشتراک‌ها", icon: <LuCrown /> },
     { path: "/connect", label: "اتصال به پلتفرم", icon: <IoLink /> },
-    { path: "/stats", label: "آمار", icon: <TfiStatsUp /> },
+    { path: "/stats", label: "آمار", icon: <AiOutlineBarChart /> },
     { path: "/tickets", label: "تیکت‌ها", icon: <MdOutlineSupportAgent /> },
     { path: "/guide", label: "راهنما", icon: <PiBookOpenText /> },
     { path: "/setting", label: "تنظیمات", icon: <FiSettings /> },
   ];
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      const target = event.target as Node;
-
-      if (
-        dropdownRef.current &&
-        bellRef.current &&
-        !dropdownRef.current.contains(target) &&
-        !bellRef.current.contains(target)
-      ) {
-        setOpenNotice(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   return (
     <>
@@ -65,19 +43,6 @@ export default function Header() {
                   <FaCrown className="text-yellow-400 text-lg" />
                 </div>
               </Link>
-
-              {/* <div className="relative" ref={dropdownRef}>
-            <div ref={bellRef}>
-              <FaBell
-                size={32}
-                className="text-purple-600 text-lg px-2 py-2 rounded-xl
-                  bg-gray-200 dark:bg-zinc-800 transition-colors
-                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
-                onClick={() => setOpenNotice(!openNotice)}
-              />
-            </div>
-            {openNotice && <AnnouncementDD />}
-          </div> */}
 
               <div className="relative inline-block">
                 <Link to={"/announcement"}>
@@ -135,19 +100,6 @@ export default function Header() {
               </div>
             </Link>
           </div>
-
-          {/* <div className="relative" ref={dropdownRef}>
-            <div ref={bellRef}>
-              <FaBell
-                size={32}
-                className="text-purple-600 text-lg px-2 py-2 rounded-xl
-                  bg-gray-200 dark:bg-zinc-800 transition-colors
-                  hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
-                onClick={() => setOpenNotice(!openNotice)}
-              />
-            </div>
-            {openNotice && <AnnouncementDD />}
-          </div> */}
 
           <div className="relative inline-block">
             <Link to={"/announcement"}>
