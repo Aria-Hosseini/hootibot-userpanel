@@ -179,6 +179,7 @@ export default function Announcement() {
               </div>
             )}
           </div>
+          
         </div>
       </div>
 
@@ -209,6 +210,7 @@ export default function Announcement() {
           </div>
         </div>
       )}
+
     </div>
   );
 }

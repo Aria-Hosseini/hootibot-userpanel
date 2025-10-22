@@ -5,6 +5,8 @@ type ConnectionContextType = {
   setIsTelegramConnected: (value: boolean) => void;
   isInstagramConnected: boolean;
   setIsInstagramConnected: (value: boolean) => void;
+  isWebsiteConnected: boolean;
+  setIsWebsiteConnected: (value: boolean) => void;
 };
 
 const ConnectionContext = createContext<ConnectionContextType | undefined>(undefined);
@@ -12,6 +14,7 @@ const ConnectionContext = createContext<ConnectionContextType | undefined>(undef
 export const ConnectionProvider = ({ children }: { children: ReactNode }) => {
   const [isTelegramConnected, setIsTelegramConnected] = useState(false);
   const [isInstagramConnected, setIsInstagramConnected] = useState(false);
+  const [isWebsiteConnected, setIsWebsiteConnected] = useState(false);
 
   return (
     <ConnectionContext.Provider
@@ -20,6 +23,8 @@ export const ConnectionProvider = ({ children }: { children: ReactNode }) => {
         setIsTelegramConnected,
         isInstagramConnected,
         setIsInstagramConnected,
+        isWebsiteConnected,
+        setIsWebsiteConnected,
       }}
     >
       {children}
@@ -30,6 +35,6 @@ export const ConnectionProvider = ({ children }: { children: ReactNode }) => {
 export const useConnection = () => {
   const context = useContext(ConnectionContext);
   if (!context)
-    throw new Error("useConnection باید داخل ConnectionProvider استفاده شود");
+    throw new Error("ارور داری");
   return context;
 };

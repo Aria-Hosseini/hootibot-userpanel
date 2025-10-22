@@ -11,12 +11,18 @@ export default function Connect() {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [token, setToken] = useState("");
+  const [chatColor, setChatColor] = useState("#3B82F6");
+  const [defaultLogo, setDefaultLogo] = useState(true);
+  const [customLogo, setCustomLogo] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string>("");
 
   const {
     isTelegramConnected,
     setIsTelegramConnected,
     isInstagramConnected,
     setIsInstagramConnected,
+    isWebsiteConnected,
+    setIsWebsiteConnected,
   } = useConnection();
 
   const openModal = (item: any) => {
@@ -45,6 +51,66 @@ export default function Connect() {
 
     if (selected?.name === "تلگرام") setIsTelegramConnected(true);
     if (selected?.name === "اینستاگرام") setIsInstagramConnected(true);
+    if (selected?.name === "وبسایت") setIsWebsiteConnected(true);
+  };
+
+  const copyScriptCode = () => {
+    const scriptCode = `<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
+      defaultLogo ? "default" : "custom"
+    }" async></script>`;
+    navigator.clipboard.writeText(scriptCode);
+    toast.success("کد اسکریپت کپی شد", {
+      position: "top-center",
+      duration: 2000,
+    });
+  };
+
+  const resetToDefault = () => {
+    setChatColor("#3B82F6");
+    setDefaultLogo(true);
+    setCustomLogo(null);
+    setLogoPreview("");
+    toast.success("تنظیمات به حالت پیشفرض بازگشت", {
+      position: "top-center",
+      duration: 2000,
+    });
+  };
+
+  const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      // بررسی نوع فایل
+      if (!file.type.startsWith("image/")) {
+        toast.error("لطفاً یک فایل تصویری انتخاب کنید", {
+          position: "top-center",
+          duration: 3000,
+        });
+        return;
+      }
+
+      // بررسی سایز فایل (مثلاً 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        toast.error("حجم فایل باید کمتر از 2 مگابایت باشد", {
+          position: "top-center",
+          duration: 3000,
+        });
+        return;
+      }
+
+      setCustomLogo(file);
+
+      // ایجاد پیش‌نمایش تصویر
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setLogoPreview(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeCustomLogo = () => {
+    setCustomLogo(null);
+    setLogoPreview("");
   };
 
   const Connect = [
@@ -67,7 +133,8 @@ export default function Connect() {
             {Connect.map((item) => {
               const isConnected =
                 (item.name === "تلگرام" && isTelegramConnected) ||
-                (item.name === "اینستاگرام" && isInstagramConnected);
+                (item.name === "اینستاگرام" && isInstagramConnected) ||
+                (item.name === "وبسایت" && isWebsiteConnected);
 
               return (
                 <div
@@ -162,7 +229,7 @@ export default function Connect() {
                         <div className="flex flex-col-reverse md:flex-row items-stretch w-full md:max-w-sm gap-2">
                           <button
                             onClick={activadednotice}
-                            disabled={!token.trim()} 
+                            disabled={!token.trim()}
                             className={`rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer ${
                               token.trim()
                                 ? "bg-blue-500 hover:bg-blue-600"
@@ -297,6 +364,215 @@ export default function Connect() {
                       </div>
                     </div>
 
+                    <button
+                      onClick={closeModal}
+                      className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ) : selected?.name === "وبسایت" ? (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[545px] flex flex-col md:flex-row-reverse items-center justify-between p-6 md:p-8 relative shadow-2xl border border-green-500/30 gap-6"
+                  >
+                    {/* بخش ویدیو */}
+                    <div className="flex flex-col items-center justify-center w-full md:w-[45%]">
+                      <div className="bg-gradient-to-tr from-green-500 to-emerald-400 w-full h-44 md:h-50 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
+                        {!isPlaying ? (
+                          <div
+                            className="flex flex-col items-center justify-center w-full h-full bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all"
+                            onClick={() => setIsPlaying(true)}
+                          >
+                            <FaPlay
+                              size={40}
+                              className="text-white opacity-90"
+                            />
+                          </div>
+                        ) : (
+                          <video
+                            src="/videos/website-demo.mp4"
+                            className="w-full h-full object-cover rounded-[13px]"
+                            autoPlay
+                            controls
+                            onEnded={() => setIsPlaying(false)}
+                          />
+                        )}
+                      </div>
+                      <span className="text-sm mt-3 text-gray-300">
+                        آموزش نحوه فعال‌سازی
+                      </span>
+                    </div>
+
+                    {/* بخش تنظیمات */}
+                    <div className="flex flex-col w-full md:w-[55%] h-full justify-between">
+                      <div>
+                        <h2 className="hidden md:block text-2xl font-bold mb-4 text-green-400">
+                          اتصال به وبسایت
+                        </h2>
+
+                        {/* کپی اسکریپت */}
+                        <div className="flex flex-col-reverse md:flex-row items-stretch gap-2 mb-5">
+                          <button
+                            onClick={copyScriptCode}
+                            className="bg-green-500 hover:bg-green-600 rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer whitespace-nowrap"
+                          >
+                            کپی کد اسکریپت
+                          </button>
+                          <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-20 text-sm text-gray-400 text-left overflow-x-auto">
+                            {`<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
+                              defaultLogo ? "default" : "custom"
+                            }" async></script>`}
+                          </div>
+                        </div>
+
+                        {/* رنگ و لوگو */}
+                        <div className="flex flex-col md:flex-row gap-5 mb-5">
+                          {/* رنگ چت باکس */}
+                          <div className="flex-1">
+                            <label className="block text-sm text-gray-400 mb-2">
+                              رنگ چت باکس
+                            </label>
+                            <div className="flex items-center gap-3">
+                              <input
+                                type="color"
+                                value={chatColor}
+                                onChange={(e) => setChatColor(e.target.value)}
+                                className="w-10 h-10 cursor-pointer bg-transparent border-none rounded"
+                              />
+                              <span className="text-sm text-gray-300">
+                                {chatColor}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* لوگو چت باکس */}
+                          <div className="flex-1">
+                            <label className="block text-sm text-gray-400 mb-2">
+                              لوگو چت باکس
+                            </label>
+                            <div className="flex flex-col gap-3">
+                              <div className="flex items-center gap-4">
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                  <input
+                                    type="radio"
+                                    checked={defaultLogo}
+                                    onChange={() => setDefaultLogo(true)}
+                                    className="text-green-500"
+                                  />
+                                  <span className="text-sm text-gray-300">
+                                    پیش‌فرض
+                                  </span>
+                                </label>
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                  <input
+                                    type="radio"
+                                    checked={!defaultLogo}
+                                    onChange={() => setDefaultLogo(false)}
+                                    className="text-green-500"
+                                  />
+                                  <span className="text-sm text-gray-300">
+                                    سفارشی
+                                  </span>
+                                </label>
+                              </div>
+
+                              {/* آپلود لوگو */}
+                              {!defaultLogo && (
+                                <div className="flex flex-col gap-2">
+                                  <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-green-400/50 rounded-lg cursor-pointer bg-zinc-800/50 hover:bg-zinc-800 transition">
+                                    <div className="flex flex-col items-center justify-center py-4">
+                                      <svg
+                                        className="w-8 h-8 mb-2 text-green-400"
+                                        aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 20 16"
+                                      >
+                                        <path
+                                          stroke="currentColor"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth="2"
+                                          d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                                        />
+                                      </svg>
+                                      <p className="text-sm text-green-400">
+                                        آپلود لوگو
+                                      </p>
+                                      <p className="text-xs text-gray-400 mt-1">
+                                        PNG, JPG, SVG (حداکثر 2MB)
+                                      </p>
+                                    </div>
+                                    <input
+                                      type="file"
+                                      className="hidden"
+                                      accept="image/*"
+                                      onChange={handleLogoUpload}
+                                    />
+                                  </label>
+
+                                  {/* پیش‌نمایش لوگو */}
+                                  {logoPreview && (
+                                    <div className="flex items-center justify-between p-2 bg-zinc-800 rounded-lg">
+                                      <div className="flex items-center gap-2">
+                                        <img
+                                          src={logoPreview}
+                                          alt="لوگو سفارشی"
+                                          className="w-8 h-8 object-cover rounded"
+                                        />
+                                        <span className="text-sm text-gray-300">
+                                          لوگو آپلود شده
+                                        </span>
+                                      </div>
+                                      <button
+                                        onClick={removeCustomLogo}
+                                        className="text-red-400 hover:text-red-300 text-sm"
+                                      >
+                                        حذف
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* دکمه بازگشت */}
+                        <div className="flex justify-start mb-5">
+                          <button
+                            onClick={resetToDefault}
+                            className="text-green-400 hover:text-green-300 text-sm transition cursor-pointer border border-green-500/30 rounded-lg px-3 py-1"
+                          >
+                            بازگشت به پیش‌فرض
+                          </button>
+                        </div>
+
+                        {/* ثبت تنظیمات */}
+                        <div className="flex justify-center">
+                          <button
+                            onClick={activadednotice}
+                            className="bg-green-500 hover:bg-green-600 rounded-lg w-full md:w-[95%] text-white px-4 py-2 text-sm transition cursor-pointer"
+                          >
+                            ثبت تنظیمات
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* پشتیبانی */}
+                      <div className="mt-5 flex items-center justify-center">
+                        <span
+                          onClick={sendSupportRequest}
+                          className="text-green-400 text-sm cursor-pointer hover:text-green-400/60 transition"
+                        >
+                          درخواست راهنمایی از پشتیبانی
+                        </span>
+                        <Toaster />
+                      </div>
+                    </div>
+
+                    {/* دکمه بستن */}
                     <button
                       onClick={closeModal}
                       className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"

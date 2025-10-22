@@ -16,7 +16,7 @@ import { useConnection } from "../context/ConnectionContext";
 
 export default function Dashboard() {
   const [time, setTime] = useState(new Date());
-  const { isTelegramConnected, isInstagramConnected } = useConnection();
+  const { isTelegramConnected, isInstagramConnected ,isWebsiteConnected} = useConnection();
 
   const [promt, setPromt] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -266,9 +266,13 @@ export default function Dashboard() {
                   <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">
                     وضعیت اتصال به وبسایت
                   </p>
-                  <h3 className="text-sm sm:text-lg font-bold text-[#252525] dark:text-amber-50">
-                    متصل
-                  </h3>
+                  <span
+                    className={`${
+                      isWebsiteConnected ? "text-green-400" : "text-red-400"
+                    } text-sm`}
+                  >
+                    {isWebsiteConnected ? "متصل" : "متصل نشده"}
+                  </span>
                 </div>
               </div>
             </div>
