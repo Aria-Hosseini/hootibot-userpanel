@@ -2,6 +2,7 @@ import { FaInstagram, FaPlay, FaRegPaperPlane } from "react-icons/fa";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { AiOutlineGlobal } from "react-icons/ai";
+import { FaWhatsapp } from "react-icons/fa6";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { useConnection } from "../context/ConnectionContext";
@@ -14,7 +15,7 @@ export default function Connect() {
   const [chatColor, setChatColor] = useState("#3B82F6");
   const [defaultLogo, setDefaultLogo] = useState(true);
   const [customLogo, setCustomLogo] = useState<File | null>(null);
-  const [logoPreview, setLogoPreview] = useState<string>("");
+  const [logoPreview, setLogoPreview] = useState("");
 
   const {
     isTelegramConnected,
@@ -26,6 +27,9 @@ export default function Connect() {
   } = useConnection();
 
   const openModal = (item: any) => {
+    if (item.name === "اینستاگرام" || item.name === "واتساپ") {
+      return;
+    }
     setSelected(item);
     setIsOpen(true);
   };
@@ -79,7 +83,6 @@ export default function Connect() {
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      // بررسی نوع فایل
       if (!file.type.startsWith("image/")) {
         toast.error("لطفاً یک فایل تصویری انتخاب کنید", {
           position: "top-center",
@@ -88,7 +91,6 @@ export default function Connect() {
         return;
       }
 
-      // بررسی سایز فایل (مثلاً 2MB)
       if (file.size > 2 * 1024 * 1024) {
         toast.error("حجم فایل باید کمتر از 2 مگابایت باشد", {
           position: "top-center",
@@ -99,7 +101,6 @@ export default function Connect() {
 
       setCustomLogo(file);
 
-      // ایجاد پیش‌نمایش تصویر
       const reader = new FileReader();
       reader.onload = (e) => {
         setLogoPreview(e.target?.result as string);
@@ -114,9 +115,11 @@ export default function Connect() {
   };
 
   const Connect = [
-    { id: 1, name: "اینستاگرام", icon: <FaInstagram size={22} /> },
-    { id: 2, name: "تلگرام", icon: <FaRegPaperPlane size={22} /> },
-    { id: 3, name: "وبسایت", icon: <AiOutlineGlobal size={22} /> },
+    { id: 3, name: "تلگرام", icon: <FaRegPaperPlane size={22} />, disabled: false },
+    { id: 4, name: "وبسایت", icon: <AiOutlineGlobal size={22} />, disabled: false },
+    { id: 1, name: "اینستاگرام", icon: <FaInstagram size={22} />, disabled: true },
+    { id: 2, name: "واتساپ", icon: <FaWhatsapp size={22} />, disabled: true },
+    
   ];
 
   return (
@@ -136,17 +139,21 @@ export default function Connect() {
                 (item.name === "اینستاگرام" && isInstagramConnected) ||
                 (item.name === "وبسایت" && isWebsiteConnected);
 
+              const isDisabled = item.disabled;
+
               return (
                 <div
                   onClick={() => openModal(item)}
                   key={item.id}
-                  className={`relative flex flex-row m-2 items-center justify-between h-30 w-80 py-5 px-3 rounded-2xl transition-all duration-300 ease-in-out cursor-pointer 
+                  className={`relative flex flex-row m-2 items-center justify-between h-30 w-70 py-5 px-3 rounded-2xl transition-all duration-300 ease-in-out 
                     ${
-                      isConnected
-                        ? "bg-gradient-to-r from-green-500/20 to-emerald-500/10 border border-green-400 hover:shadow-[0_8px_35px_rgba(34,197,94,0.25)]"
-                        : "bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-purple-700/50 hover:shadow-[0_8px_35px_rgba(99,102,241,0.25)]"
+                      isDisabled 
+                        ? "bg-gray-400/20 border border-gray-500/50 cursor-not-allowed opacity-60" 
+                        : isConnected
+                        ? "bg-gradient-to-r from-green-500/20 to-emerald-500/10 border border-green-400 hover:shadow-[0_8px_35px_rgba(34,197,94,0.25)] cursor-pointer"
+                        : "bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-purple-700/50 hover:shadow-[0_8px_35px_rgba(99,102,241,0.25)] cursor-pointer"
                     }
-                    backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:scale-[1.03]`}
+                    backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.12)] ${!isDisabled && 'hover:scale-[1.03]'}`}
                 >
                   <div className="flex flex-col justify-center text-gray-800 dark:text-gray-200">
                     <h3 className="font-bold text-lg flex items-center gap-2">
@@ -156,9 +163,16 @@ export default function Connect() {
                           (متصل)
                         </span>
                       )}
+                      {isDisabled && (
+                        <span className="text-gray-400 text-sm font-semibold">
+                          (به زودی)
+                        </span>
+                      )}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                      {isConnected
+                      {isDisabled 
+                        ? `اتصال ${item.name} `
+                        : isConnected
                         ? `اتصال ${item.name} فعال است`
                         : `جهت اتصال به ${item.name} اینجا کلیک کنید`}
                     </p>
@@ -167,7 +181,9 @@ export default function Connect() {
                   <div
                     className={`flex items-center justify-center p-3 rounded-xl shadow-md text-white
                     ${
-                      isConnected
+                      isDisabled 
+                        ? "bg-gradient-to-tr from-gray-500 to-gray-400" 
+                        : isConnected
                         ? "bg-gradient-to-tr from-green-500 to-emerald-400"
                         : "bg-gradient-to-tr from-purple-600 to-purple-400"
                     }`}
@@ -180,6 +196,8 @@ export default function Connect() {
                       اتصال برقرار است
                     </div>
                   )}
+                  
+                  
                 </div>
               );
             })}
@@ -376,7 +394,6 @@ export default function Connect() {
                     onClick={(e) => e.stopPropagation()}
                     className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[545px] flex flex-col md:flex-row-reverse items-center justify-between p-6 md:p-8 relative shadow-2xl border border-green-500/30 gap-6"
                   >
-                    {/* بخش ویدیو */}
                     <div className="flex flex-col items-center justify-center w-full md:w-[45%]">
                       <div className="bg-gradient-to-tr from-green-500 to-emerald-400 w-full h-44 md:h-50 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
                         {!isPlaying ? (
@@ -404,14 +421,12 @@ export default function Connect() {
                       </span>
                     </div>
 
-                    {/* بخش تنظیمات */}
                     <div className="flex flex-col w-full md:w-[55%] h-full justify-between">
                       <div>
                         <h2 className="hidden md:block text-2xl font-bold mb-4 text-green-400">
                           اتصال به وبسایت
                         </h2>
 
-                        {/* کپی اسکریپت */}
                         <div className="flex flex-col-reverse md:flex-row items-stretch gap-2 mb-5">
                           <button
                             onClick={copyScriptCode}
@@ -426,9 +441,7 @@ export default function Connect() {
                           </div>
                         </div>
 
-                        {/* رنگ و لوگو */}
                         <div className="flex flex-col md:flex-row gap-5 mb-5">
-                          {/* رنگ چت باکس */}
                           <div className="flex-1">
                             <label className="block text-sm text-gray-400 mb-2">
                               رنگ چت باکس
@@ -446,7 +459,6 @@ export default function Connect() {
                             </div>
                           </div>
 
-                          {/* لوگو چت باکس */}
                           <div className="flex-1">
                             <label className="block text-sm text-gray-400 mb-2">
                               لوگو چت باکس
@@ -477,7 +489,6 @@ export default function Connect() {
                                 </label>
                               </div>
 
-                              {/* آپلود لوگو */}
                               {!defaultLogo && (
                                 <div className="flex flex-col gap-2">
                                   <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-green-400/50 rounded-lg cursor-pointer bg-zinc-800/50 hover:bg-zinc-800 transition">
@@ -512,7 +523,6 @@ export default function Connect() {
                                     />
                                   </label>
 
-                                  {/* پیش‌نمایش لوگو */}
                                   {logoPreview && (
                                     <div className="flex items-center justify-between p-2 bg-zinc-800 rounded-lg">
                                       <div className="flex items-center gap-2">
@@ -539,7 +549,6 @@ export default function Connect() {
                           </div>
                         </div>
 
-                        {/* دکمه بازگشت */}
                         <div className="flex justify-start mb-5">
                           <button
                             onClick={resetToDefault}
@@ -549,7 +558,6 @@ export default function Connect() {
                           </button>
                         </div>
 
-                        {/* ثبت تنظیمات */}
                         <div className="flex justify-center">
                           <button
                             onClick={activadednotice}
@@ -560,7 +568,6 @@ export default function Connect() {
                         </div>
                       </div>
 
-                      {/* پشتیبانی */}
                       <div className="mt-5 flex items-center justify-center">
                         <span
                           onClick={sendSupportRequest}
@@ -572,7 +579,6 @@ export default function Connect() {
                       </div>
                     </div>
 
-                    {/* دکمه بستن */}
                     <button
                       onClick={closeModal}
                       className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"

@@ -13,13 +13,38 @@ import { LuMonitorDot } from "react-icons/lu";
 import { AiOutlineBarChart } from "react-icons/ai";
 import { BsTable } from "react-icons/bs";
 import { useConnection } from "../context/ConnectionContext";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function Dashboard() {
   const [time, setTime] = useState(new Date());
-  const { isTelegramConnected, isInstagramConnected ,isWebsiteConnected} = useConnection();
+  const { isTelegramConnected, isInstagramConnected, isWebsiteConnected } =
+    useConnection();
 
   const [promt, setPromt] = useState(false);
+  const [monitoring, setMonitoring] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [userid, setUserid] = useState("");
+  const [token, setToken] = useState("");
+
+  const closeModal = () => {
+    setMonitoring(false);
+    setIsPlaying(false);
+  };
+
+  const activadednotice = () => {
+    toast.success("مانیتورینگ با موفقیت فعال شد", {
+      position: "top-center",
+      duration: 3000,
+    });
+    setMonitoring(false);
+  };
+
+  const sendSupportRequest = () => {
+    toast.success("درخواست فعال سازی برای پشتیبانی ارسال شد", {
+      position: "top-center",
+      duration: 3000,
+    });
+  };
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -185,21 +210,27 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
-              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <BsTable size={24} className="text-[#ba51e7]" />
+            <div className="flex flex-row items-center transition bg-gray-300/50  dark:hover:bg-zinc-600/50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-700/60 w-full h-auto sm:h-30 cursor-not-allowed opacity-60">
+              <div className="flex items-center justify-center bg-gray-300 w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                <BsTable size={24} className="text-gray-500" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-500 dark:text-gray-400">
                   اتصال به crm
+                  <span className="text-gray-400 text-sm font-semibold mr-2">
+                    (به زودی)
+                  </span>
                 </h3>
-                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                <p className="text-gray-500 text-xs sm:text-sm dark:text-gray-400">
                   دسترسی هوشمند به اطلاعات شما
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div
+              onClick={() => setMonitoring(true)}
+              className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
+            >
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <LuMonitorDot size={24} className="text-[#ba51e7]" />
               </div>
@@ -212,6 +243,113 @@ export default function Dashboard() {
                 </p>
               </div>
             </div>
+
+            {monitoring && (
+              <div
+                onClick={closeModal}
+                className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[390px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
+                >
+                  <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0">
+                    <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
+                      {!isPlaying ? (
+                        <div
+                          className="flex flex-col items-center justify-center w-full h-full bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all"
+                          onClick={() => setIsPlaying(true)}
+                        >
+                          <FaPlay size={40} className="text-white opacity-90" />
+                        </div>
+                      ) : (
+                        <video
+                          src="/videos/monitoring-demo.mp4"
+                          className="w-full h-full object-cover rounded-[13px]"
+                          autoPlay
+                          controls
+                          onEnded={() => setIsPlaying(false)}
+                        />
+                      )}
+                    </div>
+                    <span className="text-sm mt-3">
+                      آموزش نحوه فعال سازی مانیتورینگ
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col w-full md:w-[60%] h-full py-3">
+                    <div>
+                      <h2 className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
+                        مانیتورینگ ربات
+                      </h2>
+
+                      <div className="flex flex-col-reverse items-stretch w-full md:max-w-sm gap-2">
+                        <button
+                          onClick={activadednotice}
+                          disabled={!token.trim()}
+                          className={`rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer ${
+                            token.trim()
+                              ? "bg-[#C85CFF] hover:bg-[#aa4ed8]"
+                              : "bg-gray-600 cursor-not-allowed opacity-60"
+                          }`}
+                        >
+                          فعال سازی مانیتورینگ
+                        </button>
+
+                        <input
+                          dir="ltr"
+                          type="text"
+                          placeholder="کلید API خود را وارد کنید"
+                          value={token}
+                          onChange={(e) => setToken(e.target.value)}
+                          className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
+                        />
+                        <input
+                          dir="ltr"
+                          type="text"
+                          placeholder="شناسه کاربری خود را وارد کنید"
+                          onChange={(e)=> setUserid(e.target.value)}
+                          className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-start mt-5 md:mt-5">
+                      <ul
+                        dir="rtl"
+                        className="list-disc pr-5 text-sm text-gray-300 leading-6"
+                      >
+                        <li>برای شروع، به پنل مدیریت ربات خود مراجعه کنید.</li>
+                        <li>در بخش تنظیمات، گزینه API Keys را انتخاب کنید.</li>
+                        <li>
+                          کلید API دریافتی را در بخش بالا وارد و ذخیره کنید.
+                        </li>
+                        <li>
+                          پس از فعال‌سازی، می‌توانید پیام‌ها را به صورت لحظه‌ای
+                          مشاهده کنید.
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="mt-3 flex items-center justify-center">
+                      <span
+                        onClick={sendSupportRequest}
+                        className="text-blue-500 text-sm cursor-pointer hover:text-blue-500/50 transition"
+                      >
+                        درخواست فعال سازی از طریق پشتیبانی
+                      </span>
+                      <Toaster />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={closeModal}
+                    className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
 
           <section className="flex flex-col items-start justify-center gap-4 sm:gap-6 w-full p-3 sm:p-5">
@@ -222,7 +360,7 @@ export default function Dashboard() {
             </div>
 
             <div className="flex flex-col sm:flex-col md:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 w-full">
-              <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
+              {/* <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
                 <div className="flex items-center justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
                   <FaInstagram size={24} className="text-[#2A9D8F]" />
                 </div>
@@ -238,7 +376,7 @@ export default function Dashboard() {
                     {isInstagramConnected ? "متصل" : "متصل نشده"}
                   </span>
                 </div>
-              </div>
+              </div> */}
 
               <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
                 <div className="flex items-center justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
