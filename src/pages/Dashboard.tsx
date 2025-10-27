@@ -23,6 +23,10 @@ export default function Dashboard() {
   const [promt, setPromt] = useState(false);
   const [monitoring, setMonitoring] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [database, setDatabase] = useState(false);
+  const [activeTab, setActiveTab] = useState<"faq" | "business">("faq");
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploading, setUploading] = useState(false);
   const [userid, setUserid] = useState("");
   const [token, setToken] = useState("");
 
@@ -44,6 +48,39 @@ export default function Dashboard() {
       position: "top-center",
       duration: 3000,
     });
+  };
+
+  const databaseset = () => {
+    toast.success("اطلاعات با موفقیت ذخیره شد", {
+      position: "top-center",
+      duration: 3000,
+    });
+  };
+
+  const acceptPrompt = () => {
+    toast.success("پرامپت با موفقیت ثبت شد", {
+      position: "top-center",
+      duration: 3000,
+    });
+  };
+
+  const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setUploadProgress(0);
+
+    const interval = setInterval(() => {
+      setUploadProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => setUploading(false), 500);
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 200);
   };
 
   useEffect(() => {
@@ -82,20 +119,6 @@ export default function Dashboard() {
           </div>
 
           <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 w-full p-3 sm:p-5">
-            <div className="flex flex-row items-center bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
-              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <RiHistoryLine size={24} className="text-[#ba51e7]" />
-              </div>
-              <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  ۱۰ روز
-                </h3>
-                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  زمان باقی مانده از اشتراک شما
-                </p>
-              </div>
-            </div>
-
             <Link to={"/stats"} className="w-full">
               <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
@@ -136,8 +159,11 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[430px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative md:shadow-2xl border border-pink-500/30"
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[465px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative md:shadow-2xl border border-pink-500/30"
                 >
+                  <span className="hidden md:block text-2xl font-bold mb-2 text-[#C85CFF]">
+                    تنظیم پرامپت
+                  </span>
                   <div className="flex flex-col md:flex-row-reverse items-center justify-between w-full md:w-full h-full mb-5 md:mb-0">
                     <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
                       {!isPlaying ? (
@@ -157,22 +183,36 @@ export default function Dashboard() {
                         />
                       )}
                     </div>
-                    <div className="flex flex-col items-start mt-5 md:mt-5">
+                    <div className="flex flex-col items-start mt-5 md:mt-5 w-100">
                       <ul
                         dir="rtl"
-                        className="list-disc pr-5 text-sm text-gray-300 leading-6"
+                        className="list-disc pr-5 text-sm text-gray-300 leading-6 "
                       >
-                        <li>توضیحات پرامت ربات</li>
-                        <li>توضیحات پرامت ربات</li>
-                        <li>توضیحات پرامت ربات</li>
-                        <li>توضیحات پرامت ربات</li>
+                        <li>
+                          هدف اصلی ربات رو به‌صورت واضح مشخص کن (مثلاً:
+                          پاسخ‌گویی به سؤالات مشتریان یا تولید محتوا).
+                        </li>
+
+                        <li>
+                          اگر محدودیت زمانی، زبانی یا فرمت خاصی داری حتماً بنویس
+                          (مثلاً: پاسخ‌ها حداکثر ۵۰ کلمه باشن).
+                        </li>
+
+                        <li>
+                          از جملات ساده، واضح و بدون ابهام استفاده کن تا مدل
+                          بهتر متوجه خواسته‌ت بشه.
+                        </li>
                       </ul>
                     </div>
                   </div>
 
                   <div className="flex flex-col-reverse items-center justify-center w-full h-full py-3">
                     <div className="flex flex-col-reverse md:flex-row items-start w-full justify-center gap-2 mt-3">
-                      <button className="bg-[#C85CFF] hover:bg-[#b953eb] rounded-lg w-full md:w-50 text-white px-4 py-2 text-sm transition cursor-pointer">
+                      <button
+                        onClick={acceptPrompt}
+                        className="bg-[#C85CFF] hover:bg-[#b953eb] rounded-lg w-full md:w-50 text-white px-4 py-2 text-sm transition cursor-pointer"
+                      >
+                        <Toaster />
                         ثبت
                       </button>
                     </div>
@@ -196,7 +236,10 @@ export default function Dashboard() {
               </div>
             )}
 
-            <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            <div
+              onClick={() => setDatabase(true)}
+              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
+            >
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <BsDatabase size={24} className="text-[#ba51e7]" />
               </div>
@@ -209,35 +252,124 @@ export default function Dashboard() {
                 </p>
               </div>
             </div>
-
-            <div className="flex flex-row items-center transition bg-gray-300/50  dark:hover:bg-zinc-600/50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-700/60 w-full h-auto sm:h-30 cursor-not-allowed opacity-60">
-              <div className="flex items-center justify-center bg-gray-300 w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <BsTable size={24} className="text-gray-500" />
-              </div>
-              <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-500 dark:text-gray-400">
-                  اتصال به crm
-                  <span className="text-gray-400 text-sm font-semibold mr-2">
-                    (به زودی)
+            {database && (
+              <div
+                className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50"
+                onClick={() => setDatabase(false)}
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[600px] flex flex-col items-center justify-between p-6 relative shadow-2xl border border-pink-500/30"
+                >
+                  <span className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
+                    اتصال به دیتابیس
                   </span>
-                </h3>
-                <p className="text-gray-500 text-xs sm:text-sm dark:text-gray-400">
-                  دسترسی هوشمند به اطلاعات شما
-                </p>
+                  <div className="w-full h-48 md:w-130 rounded-xl overflow-hidden bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] flex items-center justify-center relative">
+                    {!isPlaying ? (
+                      <div
+                        className="flex flex-col items-center justify-center w-full h-full bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all cursor-pointer"
+                        onClick={() => setIsPlaying(true)}
+                      >
+                        <FaPlay size={40} className="text-white opacity-90" />
+                      </div>
+                    ) : (
+                      <video
+                        src="/videos/database-demo.mp4"
+                        className="w-full h-full object-cover"
+                        controls
+                        autoPlay
+                        onEnded={() => setIsPlaying(false)}
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex justify-center mt-6 w-full">
+                    <button
+                      className={`px-5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
+                        activeTab === "faq"
+                          ? "bg-[#C85CFF] text-white"
+                          : "bg-zinc-800 text-gray-300 hover:bg-zinc-700"
+                      }`}
+                      onClick={() => setActiveTab("faq")}
+                    >
+                      سؤالات متداول
+                    </button>
+                    <button
+                      className={`px-5 py-2 text-sm font-medium rounded-lg transition mx-2 cursor-pointer ${
+                        activeTab === "business"
+                          ? "bg-[#C85CFF] text-white"
+                          : "bg-zinc-800 text-gray-300 hover:bg-zinc-700"
+                      }`}
+                      onClick={() => setActiveTab("business")}
+                    >
+                      اطلاعات کسب‌وکار
+                    </button>
+                  </div>
+
+                  <div className="w-full mt-5 p-4 bg-zinc-800 rounded-xl">
+                    <p className="text-sm mb-3 text-gray-300 text-right">
+                      {activeTab === "faq"
+                        ? "فایل سؤالات متداول را آپلود کنید:"
+                        : "فایل اطلاعات کسب‌وکار را آپلود کنید:"}
+                    </p>
+
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls"
+                      onChange={handleUpload}
+                      className="w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#C85CFF] file:text-white file:cursor-pointer hover:file:bg-[#b953eb]"
+                    />
+
+                    {uploading && (
+                      <div className="mt-4 w-full bg-zinc-700 rounded-full h-3 overflow-hidden">
+                        <div
+                          className="bg-[#C85CFF] h-3 rounded-full transition-all duration-300"
+                          style={{ width: `${uploadProgress}%` }}
+                        ></div>
+                      </div>
+                    )}
+
+                    {uploadProgress === 100 && (
+                      <p className="text-xs text-green-400 mt-2 text-right">
+                        فایل با موفقیت آپلود شد ✅
+                      </p>
+                    )}
+                  </div>
+                  <span
+                    onClick={sendSupportRequest}
+                    className="text-blue-500 text-sm cursor-pointer pt-3 hover:text-blue-500/50 transition"
+                  >
+                    درخواست فعال سازی از طریق پشتیبانی
+                  </span>
+                  <button
+                    onClick={databaseset}
+                    className="bg-[#C85CFF] hover:bg-[#b953eb] rounded-lg w-full mt-6 cursor-pointer text-white px-4 py-2 text-sm transition"
+                  >
+                    ذخیره
+                    <Toaster />
+                  </button>
+
+                  <button
+                    onClick={() => setDatabase(false)}
+                    className="absolute top-3 left-4 text-gray-400 hover:text-white text-xl cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div
               onClick={() => setMonitoring(true)}
-              className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
+              className="flex flex-row items-center cursor-pointer transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
             >
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <LuMonitorDot size={24} className="text-[#ba51e7]" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                <span className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
                   مانیتورینگ ربات
-                </h3>
+                </span>
                 <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
                   مشاهده لحظه ای پیام های ربات
                 </p>
@@ -279,9 +411,9 @@ export default function Dashboard() {
 
                   <div className="flex flex-col w-full md:w-[60%] h-full py-3">
                     <div>
-                      <h2 className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
+                      <span className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
                         مانیتورینگ ربات
-                      </h2>
+                      </span>
 
                       <div className="flex flex-col-reverse items-stretch w-full md:max-w-sm gap-2">
                         <button
@@ -308,7 +440,8 @@ export default function Dashboard() {
                           dir="ltr"
                           type="text"
                           placeholder="شناسه کاربری خود را وارد کنید"
-                          onChange={(e)=> setUserid(e.target.value)}
+                          value={userid}
+                          onChange={(e) => setUserid(e.target.value)}
                           className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
                         />
                       </div>
@@ -350,6 +483,38 @@ export default function Dashboard() {
                 </div>
               </div>
             )}
+
+            <div className="flex flex-row items-center bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                <RiHistoryLine size={24} className="text-[#ba51e7]" />
+              </div>
+              <div dir="rtl" className="mr-4 sm:mr-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                  ۱۰ روز
+                </h3>
+                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                  زمان باقی مانده از اشتراک شما
+                </p>
+              </div>
+            </div>
+
+            {/* بخش اتصال به crm به زودی */}
+            <div className="flex flex-row items-center transition bg-gray-300/50  dark:hover:bg-zinc-600/50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-700/60 w-full h-auto sm:h-30 cursor-not-allowed opacity-60">
+              <div className="flex items-center justify-center bg-gray-300 w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                <BsTable size={24} className="text-gray-500" />
+              </div>
+              <div dir="rtl" className="mr-4 sm:mr-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-500 dark:text-gray-400">
+                  اتصال به crm
+                  <span className="text-gray-400 text-sm font-semibold mr-2">
+                    (به زودی)
+                  </span>
+                </h3>
+                <p className="text-gray-500 text-xs sm:text-sm dark:text-gray-400">
+                  دسترسی هوشمند به اطلاعات شما
+                </p>
+              </div>
+            </div>
           </section>
 
           <section className="flex flex-col items-start justify-center gap-4 sm:gap-6 w-full p-3 sm:p-5">
