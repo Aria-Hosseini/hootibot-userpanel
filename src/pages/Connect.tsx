@@ -6,16 +6,19 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { useConnection } from "../context/ConnectionContext";
+import { BsFillSendFill } from "react-icons/bs";
+import { FiMaximize2, FiMinus, FiX } from "react-icons/fi";
 
 export default function Connect() {
   const [selected, setSelected] = useState<any>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [token, setToken] = useState("");
-  const [chatColor, setChatColor] = useState("#3B82F6");
+  const [chatColor, setChatColor] = useState("#8B3BF6");
   const [defaultLogo, setDefaultLogo] = useState(true);
   const [customLogo, setCustomLogo] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
+  const [chatboxName, setChatboxName] = useState("چت با هوش مصنوعی"); // حالت جدید برای نام چت باکس
 
   const {
     isTelegramConnected,
@@ -61,7 +64,7 @@ export default function Connect() {
   const copyScriptCode = () => {
     const scriptCode = `<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
       defaultLogo ? "default" : "custom"
-    }" async></script>`;
+    }" data-name="${chatboxName}" async></script>`;
     navigator.clipboard.writeText(scriptCode);
     toast.success("کد اسکریپت کپی شد", {
       position: "top-center",
@@ -70,7 +73,8 @@ export default function Connect() {
   };
 
   const resetToDefault = () => {
-    setChatColor("#3B82F6");
+    setChatColor("#8B3BF6");
+    setChatboxName("چت با هوش مصنوعی");
     setDefaultLogo(true);
     setCustomLogo(null);
     setLogoPreview("");
@@ -406,56 +410,93 @@ export default function Connect() {
                 ) : selected?.name === "وبسایت" ? (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] overflow-y-auto h-165 md:h-[650px] flex flex-col items-center justify-between p-6 md:p-8 relative shadow-2xl border border-[#c95cff49] gap-3"
+                    className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[900px] md:w-[900px] overflow-y-auto h-165 md:h-[650px] flex flex-col items-center justify-between p-6 md:p-8 relative shadow-2xl border border-[#c95cff49] gap-3"
                   >
                     <h2 className="text-2xl font-bold mb-3 text-[#C85CFF] text-center w-full">
                       اتصال به وبسایت
                     </h2>
 
-                    <div className="w-full flex flex-col items-center justify-center">
-                      <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full h-52 md:h-40 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
-                        {!isPlaying ? (
-                          <div
-                            className="flex flex-col items-center justify-center w-full h-full rounded-[13px] bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all"
-                            onClick={() => setIsPlaying(true)}
-                          >
-                            <FaPlay
-                              size={40}
-                              className="text-white opacity-90"
-                            />
-                          </div>
-                        ) : (
-                          <video
-                            src="/videos/website-demo.mp4"
-                            className="w-full h-full object-cover rounded-[13px]"
-                            autoPlay
-                            controls
-                            onEnded={() => setIsPlaying(false)}
-                          />
-                        )}
-                      </div>
-                      <span className="text-sm mt-3 text-gray-300">
-                        آموزش اتصال به وبسایت
-                      </span>
-                    </div>
-
-                    <div className="w-full mt-5">
-                      <div className="flex flex-col-reverse md:flex-row items-stretch gap-2 mb-5">
-                        <button
-                          onClick={copyScriptCode}
-                          className="bg-[#C85CFF] hover:bg-[#a54ed0] rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer whitespace-nowrap"
+                    <div className="w-full flex flex-col-reverse md:flex-row items-center justify-center gap-5 md:gap-24">
+                      <div className=" w-[320px] md:w-[290px] bg-white rounded-xl shadow-2xl border border-purple-500/40 overflow-hidden flex flex-col">
+                        <div 
+                          className="text-white flex items-center justify-between p-3 rounded-t-xl"
+                          style={{ backgroundColor: chatColor }}
                         >
-                          کپی کد اسکریپت
-                        </button>
-                        <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-20 text-sm text-gray-400 text-left overflow-x-auto">
-                          {`<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
-                            defaultLogo ? "default" : "custom"
-                          }" async></script>`}
+                          <h2 className="text-sm font-semibold">
+                            {chatboxName}
+                          </h2>
+                          <div className="flex items-center gap-2 text-lg">
+                            <FiMaximize2 className="opacity-80 " />
+                            <FiMinus className="opacity-80 " />
+                            <FiX className="opacity-80" />
+                          </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50 ">
+                          <div className="flex justify-start">
+                            <div className="px-4 py-2 rounded-2xl text-sm max-w-[80%] bg-white  text-gray-900 shadow">
+                              سلام چطور می‌تونم بهتون کمک کنم؟
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 p-3 border-t border-gray-200 ">
+                          <input
+                            disabled
+                            type="text"
+                            placeholder="چیزی بنویسید..."
+                            className="flex-1 px-3 py-2 text-sm rounded-xl border border-gray-300  opacity-60 "
+                          />
+                          <button
+                            disabled
+                            className="bg-purple-700 hover:bg-purple-700/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-not-pointer"
+                            style={{ backgroundColor: chatColor }}
+                          >
+                            ارسال
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-80 h-52 md:h-49 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
+                          {!isPlaying ? (
+                            <div
+                              className="flex flex-col items-center justify-center w-full h-full rounded-[13px] bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-all"
+                              onClick={() => setIsPlaying(true)}
+                            >
+                              <FaPlay
+                                size={40}
+                                className="text-white opacity-90"
+                              />
+                            </div>
+                          ) : (
+                            <video
+                              src="/videos/website-demo.mp4"
+                              className="w-full h-full object-cover rounded-[13px]"
+                              autoPlay
+                              controls
+                              onEnded={() => setIsPlaying(false)}
+                            />
+                          )}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-col md:flex-row gap-5 w-full">
+                    <div className="flex flex-col md:flex-row gap-5 w-full mt-8">
+
+                      <div className="flex-1">
+                        <label className="block text-sm text-gray-400 mb-2">
+                          نام چت باکس
+                        </label>
+                          <input 
+                            type="text" 
+                            placeholder="مثلا : هوتی بات" 
+                            value={chatboxName}
+                            onChange={(e) => setChatboxName(e.target.value)}
+                            className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white" 
+                          />
+                      </div>
+
                       <div className="flex-1">
                         <label className="block text-sm text-gray-400 mb-2">
                           رنگ چت باکس
@@ -569,7 +610,21 @@ export default function Connect() {
                         بازگشت به پیش‌فرض
                       </button>
                     </div>
-
+                    <div className="w-full mt-5">
+                      <div className="flex flex-col-reverse md:flex-row items-stretch gap-2 mb-5">
+                        <button
+                          onClick={copyScriptCode}
+                          className="bg-[#C85CFF] hover:bg-[#a54ed0] rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer whitespace-nowrap"
+                        >
+                          کپی کد اسکریپت
+                        </button>
+                        <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-20 text-sm text-gray-400 text-left overflow-x-auto">
+                          {`<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
+                            defaultLogo ? "default" : "custom"
+                          }" data-name="${chatboxName}" async></script>`}
+                        </div>
+                      </div>
+                    </div>
                     <div className="mt-3 flex items-center justify-center w-full">
                       <span
                         onClick={sendSupportRequest}

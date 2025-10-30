@@ -24,7 +24,7 @@ export default function Dashboard() {
   const [monitoring, setMonitoring] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [database, setDatabase] = useState(false);
-  const [activeTab, setActiveTab] = useState<"faq" | "business">("faq");
+  const [activeTab, setActiveTab] = useState<"faq" | "business" | "products">("faq");
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [userid, setUserid] = useState("");
@@ -264,6 +264,7 @@ export default function Dashboard() {
                   <span className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
                     اتصال به دیتابیس
                   </span>
+
                   <div className="w-full h-48 md:w-130 rounded-xl overflow-hidden bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] flex items-center justify-center relative">
                     {!isPlaying ? (
                       <div
@@ -283,6 +284,7 @@ export default function Dashboard() {
                     )}
                   </div>
 
+                  {/* دکمه‌های تب‌ها */}
                   <div className="flex justify-center mt-6 w-full">
                     <button
                       className={`px-5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
@@ -294,6 +296,7 @@ export default function Dashboard() {
                     >
                       سؤالات متداول
                     </button>
+
                     <button
                       className={`px-5 py-2 text-sm font-medium rounded-lg transition mx-2 cursor-pointer ${
                         activeTab === "business"
@@ -304,13 +307,27 @@ export default function Dashboard() {
                     >
                       اطلاعات کسب‌وکار
                     </button>
+
+                    <button
+                      className={`px-5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
+                        activeTab === "products"
+                          ? "bg-[#C85CFF] text-white"
+                          : "bg-zinc-800 text-gray-300 hover:bg-zinc-700"
+                      }`}
+                      onClick={() => setActiveTab("products")}
+                    >
+                      محصولات فروشگاه
+                    </button>
                   </div>
 
+                  {/* بخش آپلود فایل‌ها */}
                   <div className="w-full mt-5 p-4 bg-zinc-800 rounded-xl">
                     <p className="text-sm mb-3 text-gray-300 text-right">
                       {activeTab === "faq"
                         ? "فایل سؤالات متداول را آپلود کنید:"
-                        : "فایل اطلاعات کسب‌وکار را آپلود کنید:"}
+                        : activeTab === "business"
+                        ? "فایل اطلاعات کسب‌وکار را آپلود کنید:"
+                        : "فایل محصولات فروشگاه را آپلود کنید:"}
                     </p>
 
                     <input
@@ -335,12 +352,14 @@ export default function Dashboard() {
                       </p>
                     )}
                   </div>
+
                   <span
                     onClick={sendSupportRequest}
                     className="text-blue-500 text-sm cursor-pointer pt-3 hover:text-blue-500/50 transition"
                   >
                     درخواست فعال سازی از طریق پشتیبانی
                   </span>
+
                   <button
                     onClick={databaseset}
                     className="bg-[#C85CFF] hover:bg-[#b953eb] rounded-lg w-full mt-6 cursor-pointer text-white px-4 py-2 text-sm transition"

@@ -5,13 +5,16 @@ import App from './App.tsx'
 import { ThemeProvider } from './context/ThemeContext.tsx'
 import { AddtoCheckoutProvider } from './context/AddtoCheckoutProvider.tsx'
 import { ConnectionProvider } from './context/ConnectionContext.tsx'
+import { NotificationProvider } from './context/NotificationContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
     <AddtoCheckoutProvider>
     <ConnectionProvider>
+    <NotificationProvider>
     <App />
+    </NotificationProvider>
     </ConnectionProvider>
     </AddtoCheckoutProvider>
     </ThemeProvider>

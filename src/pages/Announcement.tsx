@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaEnvelope, FaEnvelopeOpen, FaTrash, FaCheck } from "react-icons/fa";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
+import { useNotification } from "../context/NotificationContext";
 
 export default function Announcement() {
   const [announcements, setAnnouncements] = useState([
@@ -35,13 +36,24 @@ export default function Announcement() {
   ]);
 
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<any>(null);
+  const { unreadCount, setUnreadCount } = useNotification();
 
+  // 🧮 هر بار که وضعیت اعلان‌ها تغییر می‌کند، تعداد خوانده‌نشده‌ها را sync کن
+  useEffect(() => {
+    const unread = announcements.filter((a) => !a.read).length;
+    setUnreadCount(unread);
+  }, [announcements, setUnreadCount]);
+
+  // ✅ تغییر وضعیت خوانده / نخوانده
   const toggleRead = (id: number) => {
     setAnnouncements((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, read: !a.read } : a))
+      prev.map((a) =>
+        a.id === id ? { ...a, read: !a.read } : a
+      )
     );
   };
 
+  // ✅ حذف اعلان
   const deleteAnnouncement = (id: number) => {
     const confirmDelete = window.confirm("آیا از حذف این اعلان مطمئن هستید؟");
     if (confirmDelete) {
@@ -49,21 +61,24 @@ export default function Announcement() {
     }
   };
 
+  // ✅ خواندن همه
   const markAllAsRead = () => {
     setAnnouncements((prev) => prev.map((a) => ({ ...a, read: true })));
   };
 
+  // ✅ باز کردن مودال و علامت‌گذاری به‌عنوان خوانده
   const openModal = (announcement: any) => {
     setSelectedAnnouncement(announcement);
     setAnnouncements((prev) =>
-      prev.map((a) => (a.id === announcement.id ? { ...a, read: true } : a))
+      prev.map((a) =>
+        a.id === announcement.id ? { ...a, read: true } : a
+      )
     );
   };
 
-  const closeModal = () => {
-    setSelectedAnnouncement(null);
-  };
+  const closeModal = () => setSelectedAnnouncement(null);
 
+  // ✂️ کوتاه‌سازی متن
   const truncateText = (text: string, wordLimit: number) => {
     const words = text.split(" ");
     if (words.length <= wordLimit) return text;
@@ -73,17 +88,21 @@ export default function Announcement() {
   return (
     <div className="flex flex-row-reverse select-none">
       <Sidebar />
-      <div
-        className="flex flex-row flex-1 dark:bg-zinc-900 min-h-screen"
-        dir="rtl"
-      >
+      <div className="flex flex-row flex-1 dark:bg-zinc-900 min-h-screen" dir="rtl">
         <div className="h-100 flex-1 md:m-3">
           <Header />
+
           <div className="flex justify-between items-center px-5 mt-5">
             <h2 className="text-2xl md:text-3xl font-bold dark:text-amber-50 md:text-right">
-              اعلانات
+              اعلانات{" "}
+              {unreadCount > 0 && (
+                <span className="text-sm bg-purple-600 text-white px-2 py-0.5 rounded-full ml-2">
+                  {unreadCount}
+                </span>
+              )}
             </h2>
           </div>
+
           <div className="mt-3 mr-8">
             <button
               onClick={markAllAsRead}
@@ -179,7 +198,6 @@ export default function Announcement() {
               </div>
             )}
           </div>
-          
         </div>
       </div>
 
@@ -191,7 +209,7 @@ export default function Announcement() {
         >
           <div
             className="bg-white dark:bg-zinc-800 rounded-xl p-6 max-w-md w-11/12 text-right shadow-2xl"
-            onClick={(e) => e.stopPropagation()} 
+            onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-xl font-bold text-purple-700 dark:text-purple-400 mb-3">
               {selectedAnnouncement.title}
@@ -210,7 +228,6 @@ export default function Announcement() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
