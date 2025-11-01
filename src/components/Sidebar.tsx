@@ -34,11 +34,14 @@ export default function Sidebar() {
       className="hidden md:flex flex-col justify-between bg-white h-screen w-65 dark:bg-zinc-900 dark:border-l dark:border-[#C85CFF] "
     >
       <div>
+        <a href="https://hootibot.ir/">
         <div className="flex items-center justify-center py-6">
+          <img src="/imgs/hootibot.png" alt="logo hootibot" className="w-8 h-8"/>
           <h3 className="text-xl font-black dark:text-amber-50">
-            <span className="text-[#C85CFF]">هوتی</span> بات
+            <span className="text-[#5A189A]">هوتی</span> بات
           </h3>
         </div>
+        </a>
 
         <ul className="flex flex-col space-y-3 mr-8 text-gray-600">
           {navItems.map((item) => {

@@ -18,7 +18,8 @@ export default function Connect() {
   const [defaultLogo, setDefaultLogo] = useState(true);
   const [customLogo, setCustomLogo] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
-  const [chatboxName, setChatboxName] = useState("چت با هوش مصنوعی"); // حالت جدید برای نام چت باکس
+  const [chatboxName, setChatboxName] = useState("چت با هوش مصنوعی");
+  const [welcomeMessage, setWelcomeMessage] = useState("سلام چطور می‌تونم بهتون کمک کنم؟"); // حالت جدید برای پیام خوش‌آمدگویی
 
   const {
     isTelegramConnected,
@@ -64,7 +65,7 @@ export default function Connect() {
   const copyScriptCode = () => {
     const scriptCode = `<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
       defaultLogo ? "default" : "custom"
-    }" data-name="${chatboxName}" async></script>`;
+    }" data-name="${chatboxName}" data-welcome="${welcomeMessage}" async></script>`;
     navigator.clipboard.writeText(scriptCode);
     toast.success("کد اسکریپت کپی شد", {
       position: "top-center",
@@ -75,6 +76,7 @@ export default function Connect() {
   const resetToDefault = () => {
     setChatColor("#8B3BF6");
     setChatboxName("چت با هوش مصنوعی");
+    setWelcomeMessage("سلام چطور می‌تونم بهتون کمک کنم؟");
     setDefaultLogo(true);
     setCustomLogo(null);
     setLogoPreview("");
@@ -435,7 +437,7 @@ export default function Connect() {
                         <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50 ">
                           <div className="flex justify-start">
                             <div className="px-4 py-2 rounded-2xl text-sm max-w-[80%] bg-white  text-gray-900 shadow">
-                              سلام چطور می‌تونم بهتون کمک کنم؟
+                              {welcomeMessage}
                             </div>
                           </div>
                         </div>
@@ -493,6 +495,19 @@ export default function Connect() {
                             placeholder="مثلا : هوتی بات" 
                             value={chatboxName}
                             onChange={(e) => setChatboxName(e.target.value)}
+                            className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white" 
+                          />
+                      </div>
+
+                      <div className="flex-1">
+                        <label className="block text-sm text-gray-400 mb-2">
+                          متن خوش‌آمدگویی
+                        </label>
+                          <input 
+                            type="text" 
+                            placeholder="پیام خوش‌آمدگویی را وارد کنید" 
+                            value={welcomeMessage}
+                            onChange={(e) => setWelcomeMessage(e.target.value)}
                             className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white" 
                           />
                       </div>
@@ -621,7 +636,7 @@ export default function Connect() {
                         <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-20 text-sm text-gray-400 text-left overflow-x-auto">
                           {`<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
                             defaultLogo ? "default" : "custom"
-                          }" data-name="${chatboxName}" async></script>`}
+                          }" data-name="${chatboxName}" data-welcome="${welcomeMessage}" async></script>`}
                         </div>
                       </div>
                     </div>

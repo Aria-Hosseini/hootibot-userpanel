@@ -44,7 +44,7 @@ export default function Dashboard() {
   };
 
   const sendSupportRequest = () => {
-    toast.success("درخواست فعال سازی برای پشتیبانی ارسال شد", {
+    toast.success("درخواست شما برای پشتیبانی ارسال شد", {
       position: "top-center",
       duration: 3000,
     });
@@ -284,7 +284,6 @@ export default function Dashboard() {
                     )}
                   </div>
 
-                  {/* دکمه‌های تب‌ها */}
                   <div className="flex justify-center mt-6 w-full">
                     <button
                       className={`px-5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
@@ -320,7 +319,6 @@ export default function Dashboard() {
                     </button>
                   </div>
 
-                  {/* بخش آپلود فایل‌ها */}
                   <div className="w-full mt-5 p-4 bg-zinc-800 rounded-xl">
                     <p className="text-sm mb-3 text-gray-300 text-right">
                       {activeTab === "faq"
@@ -357,7 +355,7 @@ export default function Dashboard() {
                     onClick={sendSupportRequest}
                     className="text-blue-500 text-sm cursor-pointer pt-3 hover:text-blue-500/50 transition"
                   >
-                    درخواست فعال سازی از طریق پشتیبانی
+                    درخواست راهنمایی از پشتیبانی
                   </span>
 
                   <button
@@ -563,8 +561,8 @@ export default function Dashboard() {
               </div> */}
 
               <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
-                <div className="flex items-center justify-center bg-[#fff0e3] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
-                  <FaRegPaperPlane size={24} className="text-[#F4A261]" />
+                <div className="flex items-center justify-center bg-[#cfe8ff] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
+                  <FaRegPaperPlane size={24} className="text-[#2D72B2]" />
                 </div>
                 <div dir="rtl" className="flex-1 mr-4">
                   <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">

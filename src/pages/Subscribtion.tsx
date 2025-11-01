@@ -35,11 +35,11 @@ export default function Subscribtion() {
     {
       id: 1,
       name: "پلن پایه",
-      price: 720000,
+      price: 820000,
       color: "text-amber-700",
       bg: "bg-gray-100 dark:bg-zinc-800",
       features: [
-        "پشتیانی از 500 گفتگو",
+        "پشتیانی از 1500 گفتگو",
         "اتصال به وبسایت",
         "اتصال به تلگرام",
         "تنظیم پرامپت",
@@ -57,11 +57,11 @@ export default function Subscribtion() {
     {
       id: 2,
       name: "پلن استارتاپی",
-      price: 1280000,
+      price: 1480000,
       color: "text-gray-400",
       bg: "bg-gray-100 dark:bg-zinc-800",
       features: [
-        "پشتیبانی از 1500 گفتگو",
+        "پشتیبانی از 3000 گفتگو",
         "اتصال به وبسایت",
         "اتصال به تلگرام",
         "تنظیم پرامپت",
@@ -83,7 +83,7 @@ export default function Subscribtion() {
       color: "text-yellow-500",
       bg: "bg-gray-100 dark:bg-zinc-800",
       features: [
-        "پشتیبانی از 8000 گفتگو",
+        "پشتیبانی از 10000 گفتگو",
         "اتصال به وبسایت",
         "اتصال به تلگرام",
         "تنظیم پرامپت",
@@ -105,7 +105,7 @@ export default function Subscribtion() {
       color: "text-purple-500",
       bg: "bg-gray-100 dark:bg-zinc-800",
       features: [
-        "پشتیبانی از 2400 گفتگو",
+        "پشتیبانی از 30000 گفتگو",
         "اتصال به وبسایت",
         "اتصال به تلگرام",
         "تنظیم پرامپت",
