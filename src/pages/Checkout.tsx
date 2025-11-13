@@ -32,7 +32,7 @@ export default function Checkout() {
 
       <div className="relative z-10 backdrop-blur-xl border border-white/30 shadow-[0_0_60px_rgba(200,92,255,0.3)] rounded-3xl w-full max-w-3xl p-10 transition-all duration-500 hover:shadow-[0_0_90px_rgba(200,92,255,0.5)] glass-card">
         <h1 className="text-4xl font-extrabold text-center text-white drop-shadow-md mb-8">
-          پرداخت اشتراک 💎
+          پرداخت اشتراک
         </h1>
 
         {!subscription ? (
@@ -70,9 +70,7 @@ export default function Checkout() {
               </div>
 
               <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-md border border-white/20 transition">
-                <h3 className="font-bold text-white mb-3 text-lg">
-                  کد تخفیف
-                </h3>
+                <h3 className="font-bold text-white mb-3 text-lg">کد تخفیف</h3>
                 <input
                   type="text"
                   placeholder="کد تخفیف خود را وارد کنید"
@@ -94,10 +92,16 @@ export default function Checkout() {
               className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-md mt-6 border border-white/20 transition"
             >
               <h3 className="font-bold text-white mb-3 text-lg">روش پرداخت</h3>
-              <div className="flex gap-4">
-                <button className="flex-1 px-4 py-3 border border-white/30 text-white rounded-xl bg-white/5 hover:bg-white/20 font-medium cursor-pointer transition">
-                  درگاه بانکی
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full">
+                <button className="flex flex-row items-center justify-between sm:flex-1 px-5 py-3 border border-white/30 text-white rounded-xl bg-white/5 hover:bg-white/20 font-medium cursor-pointer transition">
+                  <span>درگاه زرینپال</span>
+                  <img
+                    src="./imgs/ZarinPal.png"
+                    alt="zarinpal"
+                    className="w-8 h-10 ml-2"
+                  />
                 </button>
+
                 <button className="flex-1 px-4 py-3 border border-white/30 text-white rounded-xl bg-white/5 hover:bg-white/20 font-medium cursor-pointer transition">
                   ارز دیجیتال
                 </button>

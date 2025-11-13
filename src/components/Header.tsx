@@ -10,8 +10,10 @@ import { MdOutlineSupportAgent } from "react-icons/md";
 import { FaCrown } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
 import { AiOutlineBarChart } from "react-icons/ai";
+import { useNotification } from "../context/NotificationContext";
 
 export default function Header() {
+  const { unreadCount: unReadNofications } = useNotification();
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
 
@@ -28,7 +30,10 @@ export default function Header() {
   return (
     <>
       {/* هدر دسکتاپ */}
-      <header className="w-210 hidden md:block" dir="rtl">
+      <header
+        className="w-210 hidden md:block"
+        dir="rtl"
+      >
         <div className="flex flex-row items-center bg-[#FFFFFF] dark:bg-zinc-900">
           <div className="flex items-center gap-3 mr-30">
             <div className="flex items-center gap-3">
@@ -52,9 +57,13 @@ export default function Header() {
                   bg-gray-200 dark:bg-zinc-800 transition-colors
                   hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
                   />
-                  <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
-                    3
-                  </div>
+                  {unReadNofications ? (
+                    <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
+                      {unReadNofications}
+                    </div>
+                  ) : (
+                    ""
+                  )}
                 </Link>
               </div>
 
@@ -76,7 +85,10 @@ export default function Header() {
       </header>
 
       {/* هدر موبایل */}
-      <header className="w-full block md:hidden relative" dir="rtl">
+      <header
+        className="w-full block md:hidden relative"
+        dir="rtl"
+      >
         <div className="flex flex-row items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900 shadow-sm">
           <div className="flex items-center gap-3">
             <button
@@ -109,9 +121,13 @@ export default function Header() {
                   bg-gray-200 dark:bg-zinc-800 transition-colors
                   hover:bg-gray-300 dark:hover:bg-zinc-700 shadow-md cursor-pointer"
               />
-              <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
-                3
-              </div>
+              {unReadNofications ? (
+                <div className="absolute -top-1 -right-1 rounded-full bg-red-600 text-[12px] text-gray-50  w-4 h-4 text-center">
+                  {unReadNofications}
+                </div>
+              ) : (
+                ""
+              )}
             </Link>
           </div>
         </div>

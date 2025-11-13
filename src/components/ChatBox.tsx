@@ -1,7 +1,5 @@
-"use client";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SiRobotframework } from "react-icons/si";
 import {
   FaExpandAlt,
   FaRegWindowMinimize,
@@ -45,10 +43,8 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   const chatVariants = {
     hidden: {
       opacity: 0,
-      scale: 0.5,
-      y: 100,
-      originX: 1,
-      originY: 1,
+      scale: 0.8,
+      y: 20,
     },
     visible: {
       opacity: 1,
@@ -63,7 +59,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
     exit: {
       opacity: 0,
       scale: 0.8,
-      y: 100,
+      y: 20,
       transition: {
         duration: 0.2,
       },
@@ -98,7 +94,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
     setTimeout(() => {
       setOpenChat(false);
       setIsClosing(false);
-    }, 300);
+    }, 200);
   };
 
   const handleExpand = () => {
@@ -215,24 +211,13 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
 
     return (
       <div className="flex items-center gap-3">
-        <motion.button
-          whileTap={{ scale: 0.9 }}
-          onClick={togglePlay}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 bg-indigo-100 text-purple-700 shadow-md`}
-        >
-          {isPlaying ? <FaPause size={12} /> : <FaPlay size={12} />}
-        </motion.button>
-
         <div className="flex flex-col w-40">
-          <div
-            dir="rtl"
-            className="w-full h-1.5 bg-purple-200 rounded-full relative overflow-hidden"
-          >
+          <div className="w-full h-1.5 bg-purple-200 rounded-full relative overflow-hidden">
             <motion.div
-              className="h-full bg-purple-400 rounded-full transition-all duration-300"
-              style={{ width: `${progress}%` }}
+              className="h-full bg-purple-400 rounded-full transition-all ease-linear absolute left-0"
+              style={{ width: `${progress === 100 ? 0 : progress}%` }}
               initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
+              animate={{ width: `${progress === 100 ? 0 : progress}%` }}
             ></motion.div>
           </div>
           <div className="flex justify-between text-[10px] text-purple-100 mt-1">
@@ -240,15 +225,31 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             <span>{formatTime(duration)}</span>
           </div>
         </div>
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          onClick={togglePlay}
+          className={`cursor-pointer size-9 rounded-full flex items-center justify-center transition-all duration-200 ${
+            isPlaying ? "bg-indigo-100" : "bg-indigo-100"
+          } text-accent shadow-md`}
+        >
+          {isPlaying ? <FaPause size={12} /> : <FaPlay size={12} />}
+        </motion.button>
 
-        <audio ref={audioRef} src={src} preload="metadata" />
+        <audio
+          ref={audioRef}
+          src={src}
+          preload="metadata"
+        />
       </div>
     );
   };
 
   return (
-    <div className="fixed right-5 bottom-10 md:right-67 md:bottom-10 z-60 flex flex-col items-end select-none">
-      {/* Chatbox */}
+    <div
+      dir="rtl"
+      className="fixed right-5 md:right-67 bottom-10 z-60 flex flex-col"
+    >
+      {/* Chatbox header */}
       <AnimatePresence>
         {openChat && !isClosing && (
           <motion.div
@@ -257,27 +258,38 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className={`flex flex-col justify-between bg-white dark:bg-gray-800 shadow-lg mb-3 origin-bottom-right ${
+            className={`flex flex-col justify-between bg-white dark:bg-gray-800 shadow-lg mb-3 ${
               isFullScreen
                 ? "h-screen w-screen fixed inset-0 z-10"
                 : "w-90 h-110 rounded-2xl"
             }`}
           >
-            {/* Header */}
             <div
-              className={`flex items-center justify-between bg-purple-700 py-2 px-1 ${
+              className={`flex items-center justify-between bg-accent py-2 px-1 ${
                 isFullScreen ? "" : "rounded-t-2xl"
               }`}
             >
+              <h2 className="text-md font-bold text-gray-200 m-1 pl-5 mr-3">
+                چت با هوش مصنوعی
+              </h2>
               <div className="flex space-x-3 ml-4">
                 <motion.button
                   whileTap={{ scale: 0.8 }}
-                  onClick={handleClose}
-                  className="bg-white hover:bg-white/80 rounded-full cursor-pointer"
+                  onClick={handleExpand}
+                  className="bg-white hover:bg-white/80 rounded-full p-1 cursor-pointer"
                 >
-                  <IoMdClose size={22} className="text-purple-700" />
+                  {isFullScreen ? (
+                    <MdFullscreenExit
+                      size={15}
+                      className="text-accent"
+                    />
+                  ) : (
+                    <FaExpandAlt
+                      size={15}
+                      className="text-accent"
+                    />
+                  )}
                 </motion.button>
-
                 <motion.button
                   whileTap={{ scale: 0.8 }}
                   onClick={handleClose}
@@ -285,31 +297,29 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 >
                   <FaRegWindowMinimize
                     size={15}
-                    className="-translate-y-[5px] text-purple-700"
+                    className="-translate-y-[5px] text-accent"
                   />
                 </motion.button>
-
                 <motion.button
                   whileTap={{ scale: 0.8 }}
-                  onClick={handleExpand}
-                  className="bg-white hover:bg-white/80 rounded-full p-1 cursor-pointer"
+                  onClick={handleClose}
+                  className="bg-white hover:bg-white/80 rounded-full cursor-pointer"
                 >
-                  {isFullScreen ? (
-                    <MdFullscreenExit size={15} className="text-purple-700" />
-                  ) : (
-                    <FaExpandAlt size={15} className="text-purple-700" />
-                  )}
+                  <IoMdClose
+                    size={22}
+                    className="text-accent"
+                  />
                 </motion.button>
               </div>
-              <h2 className="text-md font-bold text-gray-200 m-1 pl-5 mr-3">
-                چت با هوش مصنوعی
-              </h2>
             </div>
 
             {/* Messages */}
             <div
-              dir="rtl"
-              className="flex flex-col items-start overflow-y-auto h-screen px-3 py-2 scrollbar-thin scrollbar-thumb-purple-300"
+              dir="ltr"
+              className="flex flex-col overflow-y-auto h-[90%] px-3 py-2"
+              style={{
+                scrollbarWidth: "thin",
+              }}
             >
               {messages.map((msg, index) => (
                 <motion.div
@@ -326,9 +336,13 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   {msg.sender === "bot" && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="rounded-full bg-purple-100 p-2 text-purple-700 shadow-sm dark:bg-gray-600 dark:text-amber-50"
+                      className="rounded-full bg-purple-100 p-2 text-accent shadow-sm dark:bg-gray-600 dark:text-amber-50"
                     >
-                      <SiRobotframework size={18} />
+                      <img
+                        src="/imgs/chatbox.png"
+                        alt="چت باکس"
+                        className="size-5"
+                      />
                     </motion.div>
                   )}
 
@@ -337,7 +351,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                     dir="rtl"
                     className={`rounded-2xl px-4 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ${
                       msg.sender === "user"
-                        ? "bg-purple-700 text-white shadow-md"
+                        ? "bg-accent text-white shadow-md"
                         : "bg-white border border-purple-100 text-gray-800 dark:bg-gray-500 dark:text-amber-50"
                     }`}
                   >
@@ -372,17 +386,23 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
               <div ref={endOfMessagesRef} />
             </div>
 
-            {/* Typing area */}
+            {/* Typing form */}
             <div className="flex justify-between border-t dark:bg-gray-900 rounded-b-2xl border-[#22222233] pt-2 pr-2">
-              <div className="flex items-center space-x-3 pl-5 pb-3">
-                <motion.button
-                  whileTap={{ scale: 0.9 }}
-                  onClick={handleSend}
-                  className="bg-purple-700 hover:bg-purple-700/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
-                >
-                  ارسال
-                </motion.button>
+              <div className="pr-3 flex-1">
+                <textarea
+                  placeholder="چیزی بنویسید..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={(e) =>
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    (e.preventDefault(), handleSend())
+                  }
+                  className="w-full h-10 resize-none outline-none text-sm bg-transparent dark:text-amber-50"
+                />
+              </div>
 
+              <div className="flex items-center space-x-3 pl-5 pb-3">
                 <motion.div whileTap={{ scale: 0.8 }}>
                   <RiAttachmentLine
                     size={20}
@@ -409,53 +429,57 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   className="hidden"
                   onChange={handleFileChange}
                 />
-              </div>
-
-              <div className="pr-3 flex-1">
-                <textarea
-                  dir="rtl"
-                  placeholder="چیزی بنویسید..."
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  onKeyDown={(e) =>
-                    e.key === "Enter" &&
-                    !e.shiftKey &&
-                    (e.preventDefault(), handleSend())
-                  }
-                  className="w-full h-10 resize-none outline-none text-sm bg-transparent dark:text-amber-50"
-                />
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  onClick={handleSend}
+                  className="bg-accent hover:bg-accent/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
+                >
+                  ارسال
+                </motion.button>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating button */}
-      <AnimatePresence>
-        {!openChat && !isClosing && (
-          <motion.button
-            variants={buttonVariants}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            whileHover="hover"
-            whileTap="tap"
-            onClick={() => setOpenChat(true)}
-            className="size-14 outline-none cursor-pointer bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center transition-colors"
+      {/* Chatbox button */}
+      <motion.button
+        variants={buttonVariants}
+        whileHover="hover"
+        whileTap="tap"
+        onClick={() => {
+          if (openChat) {
+            handleClose();
+          } else {
+            setOpenChat(true);
+          }
+        }}
+        className="size-14 outline-none cursor-pointer bg-purple-300 hover:bg-purple-300 shadow-2xl border border-accent/20 text-accent rounded-full  flex items-center justify-center transition-colors"
+      >
+        {openChat ? (
+          <motion.div
+            initial={{ rotate: 0 }}
+            animate={{ rotate: 180 }}
+            transition={{ duration: 0.3 }}
           >
-            {icon ? (
-              icon
-            ) : (
-              <motion.div
-                whileHover={{ rotate: 15 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <SiRobotframework size={25} />
-              </motion.div>
-            )}
-          </motion.button>
+            <IoMdClose size={25} />
+          </motion.div>
+        ) : icon ? (
+          icon
+        ) : (
+          <motion.div
+            whileHover={{ rotate: 15 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="size-full flex justify-center items-center"
+          >
+            <img
+              src="/imgs/chatbox.png"
+              alt="چت باکس"
+              className="size-8"
+            />
+          </motion.div>
         )}
-      </AnimatePresence>
+      </motion.button>
     </div>
   );
 };

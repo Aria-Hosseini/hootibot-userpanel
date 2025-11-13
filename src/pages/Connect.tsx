@@ -19,7 +19,9 @@ export default function Connect() {
   const [customLogo, setCustomLogo] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
   const [chatboxName, setChatboxName] = useState("چت با هوش مصنوعی");
-  const [welcomeMessage, setWelcomeMessage] = useState("سلام چطور می‌تونم بهتون کمک کنم؟"); // حالت جدید برای پیام خوش‌آمدگویی
+  const [welcomeMessage, setWelcomeMessage] = useState(
+    "سلام چطور می‌تونم بهتون کمک کنم؟"
+  );
 
   const {
     isTelegramConnected,
@@ -29,6 +31,14 @@ export default function Connect() {
     isWebsiteConnected,
     setIsWebsiteConnected,
   } = useConnection();
+
+  // تابع بررسی صحت توکن تلگرام
+  const isValidTelegramToken = (token: string): boolean => {
+    if (!token || token.trim() === "") return false;
+    
+    const tokenPattern = /^\d{5,15}:[A-Za-z0-9_-]{35}$/;
+    return tokenPattern.test(token.trim());
+  };
 
   const openModal = (item: any) => {
     if (item.name === "اینستاگرام" || item.name === "واتساپ") {
@@ -52,6 +62,15 @@ export default function Connect() {
   };
 
   const activadednotice = () => {
+    // بررسی نهایی قبل از فعال‌سازی
+    if (selected?.name === "تلگرام" && !isValidTelegramToken(token)) {
+      toast.error("لطفاً یک توکن معتبر وارد کنید", {
+        position: "top-center",
+        duration: 3000,
+      });
+      return;
+    }
+
     toast.success("ربات با موفقیت فعال شد", {
       position: "top-center",
       duration: 3000,
@@ -142,6 +161,7 @@ export default function Connect() {
     { id: 2, name: "واتساپ", icon: <FaWhatsapp size={22} />, disabled: true },
   ];
 
+  
   return (
     <div className="flex flex-row-reverse select-none">
       <Sidebar />
@@ -267,9 +287,9 @@ export default function Connect() {
                         <div className="flex flex-col-reverse md:flex-row items-stretch w-full md:max-w-sm gap-2">
                           <button
                             onClick={activadednotice}
-                            disabled={!token.trim()}
+                            disabled={!isValidTelegramToken(token)}
                             className={`rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer ${
-                              token.trim()
+                              isValidTelegramToken(token)
                                 ? "bg-blue-500 hover:bg-blue-600"
                                 : "bg-gray-600 cursor-not-allowed opacity-60"
                             }`}
@@ -277,14 +297,21 @@ export default function Connect() {
                             فعال سازی
                           </button>
 
-                          <input
-                            dir="ltr"
-                            type="text"
-                            placeholder="توکن خود را وارد کنید"
-                            value={token}
-                            onChange={(e) => setToken(e.target.value)}
-                            className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
-                          />
+                          <div className="flex-1 relative">
+                            <input
+                              dir="ltr"
+                              type="text"
+                              placeholder="توکن خود را وارد کنید"
+                              value={token}
+                              onChange={(e) => setToken(e.target.value)}
+                              className="w-full bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
+                            />
+                            {token && !isValidTelegramToken(token) && (
+                              <div className=" md:absolute top-full right-0 mt-1 text-xs text-red-400">
+                                فرمت توکن نامعتبر است
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
 
@@ -420,7 +447,7 @@ export default function Connect() {
 
                     <div className="w-full flex flex-col-reverse md:flex-row items-center justify-center gap-5 md:gap-24">
                       <div className=" w-[320px] md:w-[290px] bg-white rounded-xl shadow-2xl border border-purple-500/40 overflow-hidden flex flex-col">
-                        <div 
+                        <div
                           className="text-white flex items-center justify-between p-3 rounded-t-xl"
                           style={{ backgroundColor: chatColor }}
                         >
@@ -485,31 +512,30 @@ export default function Connect() {
                     </div>
 
                     <div className="flex flex-col md:flex-row gap-5 w-full mt-8">
-
                       <div className="flex-1">
                         <label className="block text-sm text-gray-400 mb-2">
                           نام چت باکس
                         </label>
-                          <input 
-                            type="text" 
-                            placeholder="مثلا : هوتی بات" 
-                            value={chatboxName}
-                            onChange={(e) => setChatboxName(e.target.value)}
-                            className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white" 
-                          />
+                        <input
+                          type="text"
+                          placeholder="مثلا : هوتی بات"
+                          value={chatboxName}
+                          onChange={(e) => setChatboxName(e.target.value)}
+                          className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white"
+                        />
                       </div>
 
                       <div className="flex-1">
                         <label className="block text-sm text-gray-400 mb-2">
                           متن خوش‌آمدگویی
                         </label>
-                          <input 
-                            type="text" 
-                            placeholder="پیام خوش‌آمدگویی را وارد کنید" 
-                            value={welcomeMessage}
-                            onChange={(e) => setWelcomeMessage(e.target.value)}
-                            className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white" 
-                          />
+                        <input
+                          type="text"
+                          placeholder="پیام خوش‌آمدگویی را وارد کنید"
+                          value={welcomeMessage}
+                          onChange={(e) => setWelcomeMessage(e.target.value)}
+                          className="w-full bg-zinc-800 border placeholder:text-sm placeholder:text-gray-300/40 border-gray-700 rounded-lg px-3 py-2 text-white"
+                        />
                       </div>
 
                       <div className="flex-1">
@@ -633,10 +659,18 @@ export default function Connect() {
                         >
                           کپی کد اسکریپت
                         </button>
-                        <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-20 text-sm text-gray-400 text-left overflow-x-auto">
-                          {`<script src="https://cdn.example.com/chat-widget.js" data-color="${chatColor}" data-logo="${
-                            defaultLogo ? "default" : "custom"
-                          }" data-name="${chatboxName}" data-welcome="${welcomeMessage}" async></script>`}
+
+                        <div className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 overflow-y-auto h-24 text-sm text-gray-400 text-left overflow-x-auto">
+                          <pre className="whitespace-pre-wrap break-all">
+                            {`<script
+                              src="https://cdn.example.com/chat-widget.js"
+                              data-color="${chatColor}"
+                              data-logo="${defaultLogo ? "default" : "custom"}"
+                              data-name="${chatboxName}"
+                              data-welcome="${welcomeMessage}"
+                              async
+                              ></script>`}
+                          </pre>
                         </div>
                       </div>
                     </div>

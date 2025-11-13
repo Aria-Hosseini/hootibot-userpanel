@@ -24,7 +24,9 @@ export default function Dashboard() {
   const [monitoring, setMonitoring] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [database, setDatabase] = useState(false);
-  const [activeTab, setActiveTab] = useState<"faq" | "business" | "products">("faq");
+  const [activeTab, setActiveTab] = useState<"faq" | "business" | "products">(
+    "faq"
+  );
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [userid, setUserid] = useState("");
@@ -92,6 +94,36 @@ export default function Dashboard() {
     dateStyle: "full",
   }).format(time);
   const currentTime = time.toLocaleTimeString("fa-IR");
+
+  const [isTokenValid, setIsTokenValid] = useState(false);
+  const [isUserIdValid, setIsUserIdValid] = useState(false);
+
+  // تابع اعتبارسنجی API Key تلگرام
+  const validateTelegramToken = (token: string): boolean => {
+    if (!token || token.trim() === "") return false;
+
+    // ساختار استاندارد API Key تلگرام: عدد:الفبا
+    // مثال: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+    const telegramTokenRegex = /^\d{8,10}:[a-zA-Z0-9_-]{35}$/;
+    return telegramTokenRegex.test(token.trim());
+  };
+
+  // تابع اعتبارسنجی User ID تلگرام
+  const validateTelegramUserId = (userId: string): boolean => {
+    if (!userId || userId.trim() === "") return false;
+
+    // User ID در تلگرام معمولاً یک عدد مثبت است
+    const telegramUserIdRegex = /^\d+$/;
+    const id = parseInt(userId.trim());
+
+    return telegramUserIdRegex.test(userId.trim()) && id > 0;
+  };
+
+  // useEffect برای اعتبارسنجی实时
+  useEffect(() => {
+    setIsTokenValid(validateTelegramToken(token));
+    setIsUserIdValid(validateTelegramUserId(userid));
+  }, [token, userid]);
 
   return (
     <div className="flex flex-col lg:flex-row-reverse select-none dark:bg-zinc-900 min-h-screen">
@@ -400,7 +432,7 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[390px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
+                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[430px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
                 >
                   <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0">
                     <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
@@ -435,9 +467,9 @@ export default function Dashboard() {
                       <div className="flex flex-col-reverse items-stretch w-full md:max-w-sm gap-2">
                         <button
                           onClick={activadednotice}
-                          disabled={!token.trim()}
+                          disabled={!isTokenValid || !isUserIdValid}
                           className={`rounded-lg text-white px-4 py-2 text-sm transition cursor-pointer ${
-                            token.trim()
+                            isTokenValid && isUserIdValid
                               ? "bg-[#C85CFF] hover:bg-[#aa4ed8]"
                               : "bg-gray-600 cursor-not-allowed opacity-60"
                           }`}
@@ -451,16 +483,35 @@ export default function Dashboard() {
                           placeholder="کلید API خود را وارد کنید"
                           value={token}
                           onChange={(e) => setToken(e.target.value)}
-                          className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
+                          className={`flex-1 bg-zinc-800 border rounded-lg px-3 py-2 text-sm focus:outline-none text-gray-200 placeholder-gray-500 ${
+                            token && !isTokenValid
+                              ? "border-red-500 focus:border-red-500"
+                              : "border-gray-700 focus:border-sky-400"
+                          }`}
                         />
+                        {token && !isTokenValid && (
+                          <p className="text-red-400 text-xs text-right">
+                            فرمت API Key نامعتبر است.
+                          </p>
+                        )}
+
                         <input
                           dir="ltr"
                           type="text"
                           placeholder="شناسه کاربری خود را وارد کنید"
                           value={userid}
                           onChange={(e) => setUserid(e.target.value)}
-                          className="flex-1 bg-zinc-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400 text-gray-200 placeholder-gray-500"
+                          className={`flex-1 bg-zinc-800 border rounded-lg px-3 py-2 text-sm focus:outline-none text-gray-200 placeholder-gray-500 ${
+                            userid && !isUserIdValid
+                              ? "border-red-500 focus:border-red-500"
+                              : "border-gray-700 focus:border-sky-400"
+                          }`}
                         />
+                        {userid && !isUserIdValid && (
+                          <p className="text-red-400 text-xs text-right">
+                            شناسه کاربری باید یک عدد مثبت باشد
+                          </p>
+                        )}
                       </div>
                     </div>
 

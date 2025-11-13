@@ -78,8 +78,8 @@ export default function UserInfo() {
               className="w-28 h-28 rounded-full object-cover border-2 border-[#C85CFF] shadow-md"
             />
           ) : (
-            <div className="w-28 h-28 rounded-full bg-zinc-800 flex items-center justify-center border-2 border-[#C85CFF] shadow-md">
-              <FiUser className="text-4xl text-gray-300" />
+            <div className="w-28 h-28 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center border-2 border-[#C85CFF] shadow-md">
+              <FiUser size={50} className="text-4xl text-gray-800 dark:text-gray-300 " />
             </div>
           )}
           <label
