@@ -32,6 +32,8 @@ export default function Dashboard() {
   const [userid, setUserid] = useState("");
   const [token, setToken] = useState("");
 
+  const [hasSubscription, setHasSubscription] = useState(false);
+
   const closeModal = () => {
     setMonitoring(false);
     setIsPlaying(false);
@@ -98,32 +100,36 @@ export default function Dashboard() {
   const [isTokenValid, setIsTokenValid] = useState(false);
   const [isUserIdValid, setIsUserIdValid] = useState(false);
 
-  // تابع اعتبارسنجی API Key تلگرام
   const validateTelegramToken = (token: string): boolean => {
     if (!token || token.trim() === "") return false;
 
-    // ساختار استاندارد API Key تلگرام: عدد:الفبا
-    // مثال: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+   
     const telegramTokenRegex = /^\d{8,10}:[a-zA-Z0-9_-]{35}$/;
     return telegramTokenRegex.test(token.trim());
   };
 
-  // تابع اعتبارسنجی User ID تلگرام
   const validateTelegramUserId = (userId: string): boolean => {
     if (!userId || userId.trim() === "") return false;
 
-    // User ID در تلگرام معمولاً یک عدد مثبت است
     const telegramUserIdRegex = /^\d+$/;
     const id = parseInt(userId.trim());
 
     return telegramUserIdRegex.test(userId.trim()) && id > 0;
   };
 
-  // useEffect برای اعتبارسنجی实时
   useEffect(() => {
     setIsTokenValid(validateTelegramToken(token));
     setIsUserIdValid(validateTelegramUserId(userid));
   }, [token, userid]);
+
+  const SubscriptionOverlay = () => (
+    <div className="absolute inset-0 bg-black/70 backdrop-blur-sm rounded-2xl flex items-center justify-center z-10">
+      <div className="text-white text-center p-4">
+        <div className="text-lg font-bold mb-2">شما اشتراکی ندارید</div>
+        <div className="text-sm">برای دسترسی نیاز به اشتراک دارید</div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="flex flex-col lg:flex-row-reverse select-none dark:bg-zinc-900 min-h-screen">
@@ -151,36 +157,44 @@ export default function Dashboard() {
           </div>
 
           <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 w-full p-3 sm:p-5">
-            <Link to={"/stats"} className="w-full">
-              <div className="flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
+            {/* آمار */}
+            <div className="w-full relative">
+              {!hasSubscription && <SubscriptionOverlay />}
+              <Link to={hasSubscription ? "/stats" : "#"} className="w-full">
+                <div className={`flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}>
+                  <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                    <AiOutlineBarChart size={26} className="text-[#ba51e7]" />
+                  </div>
+                  <div dir="rtl" className="mr-4 sm:mr-6">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                      آمار
+                    </h3>
+                    <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                      اطلاعات آماری ربات شما
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            {/* تنظیم پرامپت */}
+            <div className="relative">
+              {!hasSubscription && <SubscriptionOverlay />}
+              <div
+                onClick={() => hasSubscription && setPromt(true)}
+                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+              >
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                  <AiOutlineBarChart size={26} className="text-[#ba51e7]" />
+                  <TbPrompt size={30} className="text-[#ba51e7]" />
                 </div>
                 <div dir="rtl" className="mr-4 sm:mr-6">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                    آمار
+                    تنظیم پرامپت
                   </h3>
                   <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                    اطلاعات آماری ربات شما
+                    تنظیم لحن دستوری ربات
                   </p>
                 </div>
-              </div>
-            </Link>
-
-            <div
-              onClick={() => setPromt(true)}
-              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30"
-            >
-              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <TbPrompt size={30} className="text-[#ba51e7]" />
-              </div>
-              <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  تنظیم پرامپت
-                </h3>
-                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  تنظیم لحن دستوری ربات
-                </p>
               </div>
             </div>
 
@@ -191,7 +205,7 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[465px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative md:shadow-2xl border border-pink-500/30"
+                  className="dark:bg-zinc-900 bg-gray-100 dark:text-white text-gray-900 rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-auto md:h-[465px] flex flex-col md:flex-col items-center justify-between p-5 md:p-8 relative md:shadow-2xl border border-pink-500/30"
                 >
                   <span className="hidden md:block text-2xl font-bold mb-2 text-[#C85CFF]">
                     تنظیم پرامپت
@@ -215,10 +229,10 @@ export default function Dashboard() {
                         />
                       )}
                     </div>
-                    <div className="flex flex-col items-start mt-5 md:mt-5 w-100">
+                    <div className="flex flex-col items-start mt-5 md:mt-5 w-full md:w-100">
                       <ul
                         dir="rtl"
-                        className="list-disc pr-5 text-sm text-gray-300 leading-6 "
+                        className="list-disc pr-5 text-sm dark:text-gray-300 text-gray-800 leading-6 "
                       >
                         <li>
                           هدف اصلی ربات رو به‌صورت واضح مشخص کن (مثلاً:
@@ -253,7 +267,7 @@ export default function Dashboard() {
                         name=""
                         id=""
                         placeholder="وظیفه ربات چیست؟..."
-                        className="w-full md:w-180 h-30 md:h-30 resize-none select-none p-1 rounded-lg bg-zinc-800"
+                        className="w-full md:w-180 h-30 md:h-30 resize-none select-none p-1 rounded-lg bg-zinc-800 text-gray-100"
                       ></textarea>
                     </div>
                   </div>
@@ -268,22 +282,27 @@ export default function Dashboard() {
               </div>
             )}
 
-            <div
-              onClick={() => setDatabase(true)}
-              className="flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
-            >
-              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <BsDatabase size={24} className="text-[#ba51e7]" />
-              </div>
-              <div dir="rtl" className="mr-4 sm:mr-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  اتصال به دیتابیس
-                </h3>
-                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  اتصال ربات به داده های شما
-                </p>
+            {/* اتصال به دیتابیس */}
+            <div className="relative">
+              {!hasSubscription && <SubscriptionOverlay />}
+              <div
+                onClick={() => hasSubscription && setDatabase(true)}
+                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+              >
+                <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                  <BsDatabase size={24} className="text-[#ba51e7]" />
+                </div>
+                <div dir="rtl" className="mr-4 sm:mr-6">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                    اتصال به دیتابیس
+                  </h3>
+                  <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                    اتصال ربات به داده های شما
+                  </p>
+                </div>
               </div>
             </div>
+            
             {database && (
               <div
                 className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50"
@@ -291,7 +310,7 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[600px] flex flex-col items-center justify-between p-6 relative shadow-2xl border border-pink-500/30"
+                  className="bg-gray-100 dark:bg-zinc-900 text-gray-900 dark:text-white rounded-2xl w-[90%] max-w-[790px] md:w-[600px] flex flex-col items-center justify-between p-6 relative shadow-2xl border border-pink-500/30"
                 >
                   <span className="hidden md:block text-2xl font-bold mb-3 text-[#C85CFF]">
                     اتصال به دیتابیس
@@ -408,20 +427,24 @@ export default function Dashboard() {
               </div>
             )}
 
-            <div
-              onClick={() => setMonitoring(true)}
-              className="flex flex-row items-center cursor-pointer transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30"
-            >
-              <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
-                <LuMonitorDot size={24} className="text-[#ba51e7]" />
-              </div>
-              <div dir="rtl" className="mr-4 sm:mr-6">
-                <span className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  مانیتورینگ ربات
-                </span>
-                <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  مشاهده لحظه ای پیام های ربات
-                </p>
+            {/* مانیتورینگ ربات */}
+            <div className="relative">
+              {!hasSubscription && <SubscriptionOverlay />}
+              <div
+                onClick={() => hasSubscription && setMonitoring(true)}
+                className={`flex flex-row items-center cursor-pointer transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+              >
+                <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
+                  <LuMonitorDot size={24} className="text-[#ba51e7]" />
+                </div>
+                <div dir="rtl" className="mr-4 sm:mr-6">
+                  <span className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
+                    مانیتورینگ ربات
+                  </span>
+                  <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
+                    مشاهده لحظه ای پیام های ربات
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -432,7 +455,7 @@ export default function Dashboard() {
               >
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[430px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
+                  className="dark:bg-zinc-900 bg-gray-100 dark:text-white text-gray-900 rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[430px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
                 >
                   <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0">
                     <div className="bg-gradient-to-tr from-[#C85CFF] to-[#8c41b1] w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
@@ -518,7 +541,7 @@ export default function Dashboard() {
                     <div className="flex flex-col items-start mt-5 md:mt-5">
                       <ul
                         dir="rtl"
-                        className="list-disc pr-5 text-sm text-gray-300 leading-6"
+                        className="list-disc pr-5 text-sm text-gray-800 dark:text-gray-300 leading-6"
                       >
                         <li>برای شروع، به پنل مدیریت ربات خود مراجعه کنید.</li>
                         <li>در بخش تنظیمات، گزینه API Keys را انتخاب کنید.</li>
@@ -552,16 +575,17 @@ export default function Dashboard() {
               </div>
             )}
 
+            {/* زمان باقی مانده از اشتراک */}
             <div className="flex flex-row items-center bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30">
               <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <RiHistoryLine size={24} className="text-[#ba51e7]" />
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  ۱۰ روز
+                  {hasSubscription ? '۱۰ روز' : 'اشتراکی ندارید'}
                 </h3>
                 <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  زمان باقی مانده از اشتراک شما
+                  {hasSubscription ? 'زمان باقی مانده از اشتراک شما' : 'لطفاً اشتراک خود را تمدید کنید'}
                 </p>
               </div>
             </div>
@@ -593,24 +617,6 @@ export default function Dashboard() {
             </div>
 
             <div className="flex flex-col sm:flex-col md:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 w-full">
-              {/* <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
-                <div className="flex items-center justify-center bg-[#d4fffa] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
-                  <FaInstagram size={24} className="text-[#2A9D8F]" />
-                </div>
-                <div dir="rtl" className="flex-1 mr-4">
-                  <p className="text-gray-800 text-xs sm:text-sm font-bold dark:text-amber-50">
-                    وضعیت اتصال به اینستاگرام
-                  </p>
-                  <span
-                    className={`${
-                      isInstagramConnected ? "text-green-400" : "text-red-400"
-                    } text-sm`}
-                  >
-                    {isInstagramConnected ? "متصل" : "متصل نشده"}
-                  </span>
-                </div>
-              </div> */}
-
               <div className="flex flex-row-reverse items-center justify-between bg-gray-50 p-4 sm:p-5 rounded-2xl md:shadow-2xl dark:bg-zinc-800 w-full sm:w-[350px]">
                 <div className="flex items-center justify-center bg-[#cfe8ff] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] shrink-0">
                   <FaRegPaperPlane size={24} className="text-[#2D72B2]" />

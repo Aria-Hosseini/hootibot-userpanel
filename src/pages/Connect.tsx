@@ -251,7 +251,7 @@ export default function Connect() {
                 {selected?.name === "تلگرام" ? (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[330px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
+                    className="bg-gray-100 dark:bg-zinc-900 text-gray-900 dark:text-white rounded-2xl w-[90%] max-w-[790px] md:w-[790px] h-[auto] md:h-[330px] flex flex-col md:flex-row-reverse items-center justify-between p-5 md:p-8 relative shadow-2xl border border-purple-500/30"
                   >
                     <div className="flex flex-col items-center justify-center w-full md:w-[45%] h-full mb-5 md:mb-0">
                       <div className="bg-gradient-to-tr from-sky-500 to-blue-400 w-full md:w-75 h-40 mt-5 rounded-[13px] flex items-center justify-center shadow-lg overflow-hidden cursor-pointer relative">
@@ -318,7 +318,7 @@ export default function Connect() {
                       <div className="flex flex-col items-start mt-5 md:mt-5">
                         <ul
                           dir="rtl"
-                          className="list-disc pr-5 text-sm text-gray-300 leading-6"
+                          className="list-disc pr-5 text-sm text-gray-900 dark:text-gray-300 leading-6"
                         >
                           <li>
                             برای شروع، ربات BotFather را در تلگرام باز کنید.
@@ -439,7 +439,7 @@ export default function Connect() {
                 ) : selected?.name === "وبسایت" ? (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="bg-zinc-900 text-white rounded-2xl w-[90%] max-w-[900px] md:w-[900px] overflow-y-auto h-165 md:h-[650px] flex flex-col items-center justify-between p-6 md:p-8 relative shadow-2xl border border-[#c95cff49] gap-3"
+                    className="bg-gray-100 dark:bg-zinc-900 text-gray-900 dark:text-white rounded-2xl w-[90%] max-w-[900px] md:w-[900px] overflow-y-auto h-165 md:h-[650px] flex flex-col items-center justify-between p-6 md:p-8 relative shadow-2xl border border-[#c95cff49] gap-3"
                   >
                     <h2 className="text-2xl font-bold mb-3 text-[#C85CFF] text-center w-full">
                       اتصال به وبسایت
@@ -525,7 +525,7 @@ export default function Connect() {
                         />
                       </div>
 
-                      <div className="flex-1">
+                      <div className="flex-2">
                         <label className="block text-sm text-gray-400 mb-2">
                           متن خوش‌آمدگویی
                         </label>
@@ -549,7 +549,7 @@ export default function Connect() {
                             onChange={(e) => setChatColor(e.target.value)}
                             className="w-10 h-10 cursor-pointer bg-transparent border-none rounded"
                           />
-                          <span className="text-sm text-gray-300">
+                          <span className="text-sm text-gray-900 dark:text-gray-300">
                             {chatColor}
                           </span>
                         </div>
@@ -585,7 +585,7 @@ export default function Connect() {
 
                           {!defaultLogo && (
                             <div className="flex flex-col gap-2">
-                              <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-[#C85CFF] rounded-lg cursor-pointer bg-zinc-800/50 hover:bg-zinc-800 transition">
+                              <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-[#C85CFF] rounded-lg cursor-pointer bg-zink-800 dark:bg-zinc-800/50 dark:hover:bg-zinc-800 transition">
                                 <div className="flex flex-col items-center justify-center py-4">
                                   <svg
                                     className="w-8 h-8 mb-2 text-[#C85CFF]"
@@ -605,7 +605,7 @@ export default function Connect() {
                                   <p className="text-sm text-[#C85CFF]">
                                     آپلود لوگو
                                   </p>
-                                  <p className="text-xs text-gray-400 mt-1">
+                                  <p className="text-xs dark:text-gray-400 mt-1 text-gray-900">
                                     PNG, JPG, SVG (حداکثر 2MB)
                                   </p>
                                 </div>
