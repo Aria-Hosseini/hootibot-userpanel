@@ -1,4 +1,4 @@
-import { FiSmartphone, FiUser, FiEdit2, FiCheck } from "react-icons/fi";
+import { FiSmartphone, FiUser, FiEdit2, FiCheck, FiBriefcase, FiHash, FiAward } from "react-icons/fi";
 import { useState, type ChangeEvent } from "react";
 import toast, { Toaster } from "react-hot-toast";
 
@@ -11,7 +11,10 @@ export default function UserInfo() {
     email: "user@example.com",
     profileImage: "",
     subscription: "طلایی",
-    accountType: "حقیقی",
+    accountType: "حقوقی",
+    companyName: "فناوری اطلاعات هوتی",
+    registrationNumber: "123456789",
+    registrantPosition: "مدیر عامل"
   });
 
   const [editMode, setEditMode] = useState({
@@ -19,6 +22,9 @@ export default function UserInfo() {
     lastName: false,
     username: false,
     email: false,
+    companyName: false,
+    registrationNumber: false,
+    registrantPosition: false
   });
 
   const [isCheckingUsername, setIsCheckingUsername] = useState(false);
@@ -106,7 +112,7 @@ export default function UserInfo() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 w-full">
+        <div className="flex flex-col gap-5 w-full overflow-y-auto h-80">
           <div className="flex items-center justify-between bg-gray-100 dark:bg-zinc-800 rounded-xl p-3 shadow-sm">
             {editMode.firstName ? (
               <input
@@ -215,6 +221,88 @@ export default function UserInfo() {
             >
               {editMode.email ? <FiCheck /> : <FiEdit2 />}
             </button>
+          </div>
+
+          {/* فیلدهای مخصوص کاربران حقوقی */}
+          <div className="border-t border-gray-300 dark:border-gray-600 pt-4 mt-2 space-y-4">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 text-center">
+              اطلاعات حقوقی
+            </h3>
+            
+            <div className="flex items-center justify-between bg-gray-100 dark:bg-zinc-800 rounded-xl p-3 shadow-sm">
+              {editMode.companyName ? (
+                <input
+                  type="text"
+                  value={userInfo.companyName}
+                  onChange={(e) => handleChange("companyName", e.target.value)}
+                  className="bg-transparent border-b border-[#C85CFF] outline-none w-full text-right dark:text-gray-100"
+                />
+              ) : (
+                <span className="dark:text-gray-100">
+                  {userInfo.companyName || "نام شرکت وارد نشده"}
+                </span>
+              )}
+              <button
+                onClick={() =>
+                  editMode.companyName
+                    ? handleSave("companyName")
+                    : setEditMode({ ...editMode, companyName: true })
+                }
+                className="text-[#8742a9] hover:text-[#C85CFF]"
+              >
+                {editMode.companyName ? <FiCheck /> : <FiEdit2 />}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between bg-gray-100 dark:bg-zinc-800 rounded-xl p-3 shadow-sm">
+              {editMode.registrationNumber ? (
+                <input
+                  type="text"
+                  value={userInfo.registrationNumber}
+                  onChange={(e) => handleChange("registrationNumber", e.target.value)}
+                  className="bg-transparent border-b border-[#C85CFF] outline-none w-full text-right dark:text-gray-100"
+                />
+              ) : (
+                <span className="dark:text-gray-100">
+                  {userInfo.registrationNumber || "شماره ثبت شرکت وارد نشده"}
+                </span>
+              )}
+              <button
+                onClick={() =>
+                  editMode.registrationNumber
+                    ? handleSave("registrationNumber")
+                    : setEditMode({ ...editMode, registrationNumber: true })
+                }
+                className="text-[#8742a9] hover:text-[#C85CFF]"
+              >
+                {editMode.registrationNumber ? <FiCheck /> : <FiEdit2 />}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between bg-gray-100 dark:bg-zinc-800 rounded-xl p-3 shadow-sm">
+              {editMode.registrantPosition ? (
+                <input
+                  type="text"
+                  value={userInfo.registrantPosition}
+                  onChange={(e) => handleChange("registrantPosition", e.target.value)}
+                  className="bg-transparent border-b border-[#C85CFF] outline-none w-full text-right dark:text-gray-100"
+                />
+              ) : (
+                <span className="dark:text-gray-100">
+                  {userInfo.registrantPosition || "سمت وارد نشده"}
+                </span>
+              )}
+              <button
+                onClick={() =>
+                  editMode.registrantPosition
+                    ? handleSave("registrantPosition")
+                    : setEditMode({ ...editMode, registrantPosition: true })
+                }
+                className="text-[#8742a9] hover:text-[#C85CFF]"
+              >
+                {editMode.registrantPosition ? <FiCheck /> : <FiEdit2 />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
