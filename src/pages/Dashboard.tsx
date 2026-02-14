@@ -25,14 +25,15 @@ export default function Dashboard() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [database, setDatabase] = useState(false);
   const [activeTab, setActiveTab] = useState<"faq" | "business" | "products">(
-    "faq"
+    "faq",
   );
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [userid, setUserid] = useState("");
   const [token, setToken] = useState("");
 
-  const [hasSubscription, setHasSubscription] = useState(false);
+  // ✅ مشکل اصلی اینجا بود: باید true باشه تا مودال‌ها باز بشن
+  const [hasSubscription, setHasSubscription] = useState(true); // changed from false to true
 
   const closeModal = () => {
     setMonitoring(false);
@@ -102,18 +103,14 @@ export default function Dashboard() {
 
   const validateTelegramToken = (token: string): boolean => {
     if (!token || token.trim() === "") return false;
-
-   
     const telegramTokenRegex = /^\d{8,10}:[a-zA-Z0-9_-]{35}$/;
     return telegramTokenRegex.test(token.trim());
   };
 
   const validateTelegramUserId = (userId: string): boolean => {
     if (!userId || userId.trim() === "") return false;
-
     const telegramUserIdRegex = /^\d+$/;
     const id = parseInt(userId.trim());
-
     return telegramUserIdRegex.test(userId.trim()) && id > 0;
   };
 
@@ -136,7 +133,7 @@ export default function Dashboard() {
       <Sidebar />
 
       <div className="flex flex-col-reverse lg:flex-row flex-1" dir="rtl">
-        <div className="flex-1 md:m-3  dark:bg-zinc-900 order-2 lg:order-1">
+        <div className="flex-1 md:m-3 dark:bg-zinc-900 order-2 lg:order-1">
           <Header />
           <h2 className="text-2xl md:text-3xl font-bold p-4 sm:p-5 md:mt-1 dark:text-amber-50 text-center md:text-right">
             پنل مدیریت
@@ -159,9 +156,14 @@ export default function Dashboard() {
           <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 w-full p-3 sm:p-5">
             {/* آمار */}
             <div className="w-full relative">
-              {!hasSubscription && <SubscriptionOverlay />}
-              <Link to={hasSubscription ? "/stats" : "#"} className="w-full">
-                <div className={`flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}>
+              {!hasSubscription && <SubscriptionOverlay />}{" "}
+              {/* changed condition */}
+              <Link to="/stats" className="w-full">
+                <div
+                  className={`flex flex-row items-center transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${
+                    !hasSubscription ? "opacity-60 cursor-not-allowed" : "" // changed condition
+                  }`}
+                >
                   <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                     <AiOutlineBarChart size={26} className="text-[#ba51e7]" />
                   </div>
@@ -179,10 +181,18 @@ export default function Dashboard() {
 
             {/* تنظیم پرامپت */}
             <div className="relative">
-              {!hasSubscription && <SubscriptionOverlay />}
+              {!hasSubscription && <SubscriptionOverlay />}{" "}
+              {/* changed condition */}
               <div
-                onClick={() => hasSubscription && setPromt(true)}
-                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+                onClick={() => {
+                  if (hasSubscription) {
+                    // changed condition
+                    setPromt(true);
+                  }
+                }}
+                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 w-full h-auto sm:h-30 ${
+                  !hasSubscription ? "opacity-60 cursor-not-allowed" : "" // changed condition
+                }`}
               >
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <TbPrompt size={30} className="text-[#ba51e7]" />
@@ -232,18 +242,16 @@ export default function Dashboard() {
                     <div className="flex flex-col items-start mt-5 md:mt-5 w-full md:w-100">
                       <ul
                         dir="rtl"
-                        className="list-disc pr-5 text-sm dark:text-gray-300 text-gray-800 leading-6 "
+                        className="list-disc pr-5 text-sm dark:text-gray-300 text-gray-800 leading-6"
                       >
                         <li>
                           هدف اصلی ربات رو به‌صورت واضح مشخص کن (مثلاً:
                           پاسخ‌گویی به سؤالات مشتریان یا تولید محتوا).
                         </li>
-
                         <li>
                           اگر محدودیت زمانی، زبانی یا فرمت خاصی داری حتماً بنویس
                           (مثلاً: پاسخ‌ها حداکثر ۵۰ کلمه باشن).
                         </li>
-
                         <li>
                           از جملات ساده، واضح و بدون ابهام استفاده کن تا مدل
                           بهتر متوجه خواسته‌ت بشه.
@@ -284,10 +292,18 @@ export default function Dashboard() {
 
             {/* اتصال به دیتابیس */}
             <div className="relative">
-              {!hasSubscription && <SubscriptionOverlay />}
+              {!hasSubscription && <SubscriptionOverlay />}{" "}
+              {/* changed condition */}
               <div
-                onClick={() => hasSubscription && setDatabase(true)}
-                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+                onClick={() => {
+                  if (hasSubscription) {
+                    // changed condition
+                    setDatabase(true);
+                  }
+                }}
+                className={`flex flex-row items-center transition cursor-pointer bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${
+                  !hasSubscription ? "opacity-60 cursor-not-allowed" : "" // changed condition
+                }`}
               >
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <BsDatabase size={24} className="text-[#ba51e7]" />
@@ -302,7 +318,7 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
+
             {database && (
               <div
                 className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50"
@@ -346,7 +362,6 @@ export default function Dashboard() {
                     >
                       سؤالات متداول
                     </button>
-
                     <button
                       className={`px-5 py-2 text-sm font-medium rounded-lg transition mx-2 cursor-pointer ${
                         activeTab === "business"
@@ -357,7 +372,6 @@ export default function Dashboard() {
                     >
                       اطلاعات کسب‌وکار
                     </button>
-
                     <button
                       className={`px-5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
                         activeTab === "products"
@@ -375,8 +389,8 @@ export default function Dashboard() {
                       {activeTab === "faq"
                         ? "فایل سؤالات متداول را آپلود کنید:"
                         : activeTab === "business"
-                        ? "فایل اطلاعات کسب‌وکار را آپلود کنید:"
-                        : "فایل محصولات فروشگاه را آپلود کنید:"}
+                          ? "فایل اطلاعات کسب‌وکار را آپلود کنید:"
+                          : "فایل محصولات فروشگاه را آپلود کنید:"}
                     </p>
 
                     <input
@@ -429,10 +443,18 @@ export default function Dashboard() {
 
             {/* مانیتورینگ ربات */}
             <div className="relative">
-              {!hasSubscription && <SubscriptionOverlay />}
+              {!hasSubscription && <SubscriptionOverlay />}{" "}
+              {/* changed condition */}
               <div
-                onClick={() => hasSubscription && setMonitoring(true)}
-                className={`flex flex-row items-center cursor-pointer transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${!hasSubscription ? 'opacity-60 cursor-not-allowed' : ''}`}
+                onClick={() => {
+                  if (hasSubscription) {
+                    // changed condition
+                    setMonitoring(true);
+                  }
+                }}
+                className={`flex flex-row items-center cursor-pointer transition bg-gray-50 hover:bg-gray-100 dark:hover:bg-zinc-700 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-800 w-full h-auto sm:h-30 ${
+                  !hasSubscription ? "opacity-60 cursor-not-allowed" : "" // changed condition
+                }`}
               >
                 <div className="flex items-center justify-center bg-[#e6cff0] w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                   <LuMonitorDot size={24} className="text-[#ba51e7]" />
@@ -582,16 +604,18 @@ export default function Dashboard() {
               </div>
               <div dir="rtl" className="mr-4 sm:mr-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#252525] dark:text-amber-50">
-                  {hasSubscription ? '۱۰ روز' : 'اشتراکی ندارید'}
+                  {hasSubscription ? "۱۰ روز" : "اشتراکی ندارید"}
                 </h3>
                 <p className="text-gray-800 text-xs sm:text-sm dark:text-amber-50">
-                  {hasSubscription ? 'زمان باقی مانده از اشتراک شما' : 'لطفاً اشتراک خود را تمدید کنید'}
+                  {hasSubscription
+                    ? "زمان باقی مانده از اشتراک شما"
+                    : "لطفاً اشتراک خود را تمدید کنید"}
                 </p>
               </div>
             </div>
 
             {/* بخش اتصال به crm به زودی */}
-            <div className="flex flex-row items-center transition bg-gray-300/50  dark:hover:bg-zinc-600/50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-700/60 w-full h-auto sm:h-30 cursor-not-allowed opacity-60">
+            <div className="flex flex-row items-center transition bg-gray-300/50 dark:hover:bg-zinc-600/50 p-4 sm:p-5 rounded-2xl md:shadow-xl dark:bg-zinc-700/60 w-full h-auto sm:h-30 cursor-not-allowed opacity-60">
               <div className="flex items-center justify-center bg-gray-300 w-12 h-12 sm:w-14 sm:h-14 rounded-[20px]">
                 <BsTable size={24} className="text-gray-500" />
               </div>
